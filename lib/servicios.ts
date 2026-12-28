@@ -57,7 +57,7 @@ export type Servicio = {
   demo: DemoChat | DemoConversacion | DemoWeb | DemoPanel;
   faq: { pregunta: string; respuesta: string }[];
   relacionados: string[];   // slugs de servicios que se combinan bien con este ("Se combina con")
-  casoVyR?: boolean;        // muestra el bloque "Caso en marcha" (VyR) en la página del servicio
+  casoVyR?: boolean;        // muestra el caso VyR en la página del servicio
   // --- Plantilla v3 (cabecera con demo al lado). Si el servicio define "comoFunciona",
   //     su página usa la plantilla v3; si no, usa la plantilla antigua. ---
   comoFunciona?: { titulo: string; detalle?: string }[];   // 3 o 4 pasos; "detalle" opcional

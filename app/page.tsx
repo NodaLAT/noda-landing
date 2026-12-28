@@ -4,7 +4,7 @@ import Marco from "@/components/portada/Marco";
 import Hero from "@/components/portada/Hero";
 import Problema from "@/components/portada/Problema";
 import PlanVivo from "@/components/plan/PlanVivo";
-import Caso from "@/components/portada/Caso";
+import Casos from "@/components/portada/Casos";
 import Proceso from "@/components/portada/Proceso";
 import Faq from "@/components/portada/Faq";
 import Cierre from "@/components/portada/Cierre";
@@ -18,14 +18,14 @@ export const metadata: Metadata = metadataPagina({
 });
 
 // Portada v3 (oscura, cinematográfica). Cabecera y pie vienen del Marco común.
-// Orden: hero (con precio) · el problema · planes · caso en marcha · cómo trabajamos y por qué Noda · preguntas · cierre.
+// Orden: hero (con precio) · el problema · planes · casos · cómo trabajamos y por qué Noda · preguntas · cierre.
 export default function Home() {
   return (
     <Marco>
       <Hero />
       <Problema />
       <PlanVivo />
-      <Caso />
+      <Casos />
       <Proceso />
       <Faq />
       <Cierre />

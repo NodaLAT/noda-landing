@@ -1,7 +1,7 @@
 import { CONVERSACIONES } from "@/lib/conversaciones";
 import Telefono from "./Telefono";
 
-// "Caso en marcha" — bloque reutilizable (portada, Atención 24/7 e Interpretación con IA).
+// Caso VyR: en la portada va dentro de Casos.tsx; en Atención 24/7 e Interpretación con IA, solo.
 // Textos de docs/contenido-web-v3.md (sección 5). Solo lo que VyR usa de verdad:
 // nada de agendamiento, recordatorios ni reportes junto a VyR.
 // Logo: vyr-logo.webp es una copia liviana de vyr-logo.png (mismos colores y proporciones,
@@ -27,43 +27,52 @@ const CIFRAS = [
   { cifra: "7 días", texto: "de implementación" },
 ];
 
-export default function Caso({ id = "casos", compacto = false }: { id?: string; compacto?: boolean }) {
+// Tarjeta de VyR con su conversación (portada y páginas de servicio).
+export function CasoVyR() {
   return (
-    <section className={`p3-sec${compacto ? " p3-sec-c" : ""}`} id={id}>
-      <div className="p3-wrap">
-        <span className="p3-eyebrow">Caso en marcha</span>
-        <h2 className="p3-h2">Un caso real, funcionando hoy.</h2>
-        <p className="p3-p">Cada implementación se diseña sobre el flujo real del cliente. No usamos plantillas.</p>
-        <div className="p3-caso">
-          <div className="p3-caso-card">
-            <div className="p3-caso-cab">
-              <span className="p3-caso-logo">
-                <img src={LOGO.src} alt="Logo de Laboratorios VyR San Rafael" width={LOGO.ancho} height={LOGO.alto} loading="lazy" />
-              </span>
-              <div>
-                <span className="p3-caso-sector">Salud · Laboratorio clínico · Quito</span>
-                <h3 className="p3-caso-nombre">Laboratorios VyR San Rafael</h3>
-              </div>
-            </div>
-            <ul className="p3-caso-puntos">
-              {PUNTOS.map((p) => (
-                <li key={p.texto}>
-                  <span className="p3-caso-ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{p.icono}</svg></span>
-                  <span>{p.texto}</span>
-                </li>
-              ))}
-            </ul>
-            <dl className="p3-caso-cifras">
-              {CIFRAS.map((c) => (
-                <div key={c.cifra}><dt>{c.cifra}</dt><dd>{c.texto}</dd></div>
-              ))}
-            </dl>
-          </div>
-          <div className="p3-caso-fono">
-            <Telefono nombre={CONVERSACIONES.interpreta.negocio} mensajes={CONVERSACIONES.interpreta.mensajes} />
-            <p className="p3-caso-aviso">{CONVERSACIONES.interpreta.aviso}</p>
+    <div className="p3-caso">
+      <div className="p3-caso-card">
+        <div className="p3-caso-cab">
+          <span className="p3-caso-logo">
+            <img src={LOGO.src} alt="Logo de Laboratorios VyR San Rafael" width={LOGO.ancho} height={LOGO.alto} loading="lazy" />
+          </span>
+          <div>
+            <span className="p3-caso-estado is-activo">Funcionando hoy</span>
+            <span className="p3-caso-sector">Salud · Laboratorio clínico · Quito</span>
+            <h3 className="p3-caso-nombre">Laboratorios VyR San Rafael</h3>
           </div>
         </div>
+        <ul className="p3-caso-puntos">
+          {PUNTOS.map((p) => (
+            <li key={p.texto}>
+              <span className="p3-caso-ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{p.icono}</svg></span>
+              <span>{p.texto}</span>
+            </li>
+          ))}
+        </ul>
+        <dl className="p3-caso-cifras">
+          {CIFRAS.map((c) => (
+            <div key={c.cifra}><dt>{c.cifra}</dt><dd>{c.texto}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div className="p3-caso-fono">
+        <Telefono nombre={CONVERSACIONES.interpreta.negocio} mensajes={CONVERSACIONES.interpreta.mensajes} />
+        <p className="p3-caso-aviso">{CONVERSACIONES.interpreta.aviso}</p>
+      </div>
+    </div>
+  );
+}
+
+// Sección con solo VyR, para las páginas de los servicios que usa.
+export default function Caso({ id = "casos" }: { id?: string }) {
+  return (
+    <section className="p3-sec p3-sec-c" id={id}>
+      <div className="p3-wrap">
+        <span className="p3-eyebrow">En la práctica</span>
+        <h2 className="p3-h2">Así lo usa uno de nuestros clientes.</h2>
+        <p className="p3-p">Cada implementación se diseña sobre el flujo real del cliente. No usamos plantillas.</p>
+        <CasoVyR />
       </div>
     </section>
   );

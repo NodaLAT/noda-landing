@@ -83,11 +83,11 @@ SERVICIOS QUE SE COMBINAN (red de servicios; ahora en /servicios, no en la porta
   08 Apps y sistemas a medida — Herramientas que funcionan en el navegador, hechas para cómo trabaja tu negocio.
   Extra: "¿Tu proceso no está aquí? Lo diseñamos contigo." · Botón: "Cuéntanos por WhatsApp"
 
-4. CASO REAL
-• Etiqueta: "Caso en marcha"
-• Título: "Un caso real, funcionando hoy."
+4. CASOS
+• Etiqueta: "Casos"
+• Título: "Proyectos reales, contados por dentro."
 • Texto: "Cada implementación se diseña sobre el flujo real del cliente. No usamos plantillas."
-• Cliente: Laboratorios VyR San Rafael · Salud · Laboratorio clínico · Quito · [logo]
+• Caso 1 (etiqueta "Funcionando hoy"): Laboratorios VyR San Rafael · Salud · Laboratorio clínico · Quito · [logo]
 • Qué tiene funcionando:
   – Atención 24/7 por WhatsApp: precios, horarios, servicios y estado de resultados.
   – Resultados automáticos por WhatsApp apenas están listos.
@@ -96,6 +96,13 @@ SERVICIOS QUE SE COMBINAN (red de servicios; ahora en /servicios, no en la porta
   – Conectado al sistema que el laboratorio ya usa.
 • Datos: "24/7 atención" · "<3 s de respuesta" · "7 días de implementación"
 • Conversación de ejemplo: la de INTERPRETA (con "Demo" y la nota médica).
+• En las páginas de Atención 24/7 e Interpretación va solo VyR: "En la práctica" · "Así lo usa uno de nuestros clientes."
+• Caso 2 (etiqueta "Lanzamiento: enero 2027"): JARVAL · Web + Asistente de WhatsApp · [logo original, sin cambios]
+  – Título: "JARVAL: cada consulta, con el asesor correcto"
+  – Texto: "JARVAL distribuye equipos eléctricos e industriales en Ecuador desde hace más de 35 años. Estamos desarrollando su nueva página web y un asistente de WhatsApp con IA que entiende qué necesita cada cliente, reúne los datos y envía la solicitud al asesor de esa línea."
+  – Dibujo "Cómo funcionará": Consulta → Asistente con IA → Asesor.
+  – Para quitarlo o pasarlo a "En línea": ESTADO_JARVAL en lib/jarval.ts. No decir que ya funciona antes del lanzamiento.
+• Tercer espacio: "El próximo puede ser tu negocio" · "Cuéntanos qué te quita tiempo y vemos juntos por dónde empezar." · botón "Escríbenos por WhatsApp".
 
 5. CÓMO TRABAJAMOS (incluye "Por qué Noda")
 • Etiqueta: "Cómo trabajamos"

@@ -111,6 +111,34 @@
 .p3-porque-h + .p3-porque{ margin-top:24px; }
 .p3-cifras--dos{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 
+/* ---------- casos: estado, JARVAL y el próximo cliente ---------- */
+.p3-caso-estado{ display:inline-block; padding:4px 11px; border-radius:999px; border:1px solid color-mix(in srgb, var(--destacado) 55%, transparent);
+  font-weight:600; font-size:12.5px; line-height:1.35; color:var(--destacado); }
+.p3-caso-estado.is-activo{ border-color:var(--acento); color:var(--acento-claro); }
+.p3-caso-cab .p3-caso-estado{ display:table; margin-bottom:8px; }
+.p3-casos-mas{ display:grid; grid-template-columns:1.7fr 1fr; gap:20px; margin-top:28px; }
+.p3-casos-mas.is-solo{ grid-template-columns:1fr; }
+.p3-jarval{ display:flex; flex-direction:column; align-items:flex-start; }
+.p3-jarval-cab{ align-self:stretch; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:22px; }
+.p3-jarval-cab img{ display:block; height:56px; width:auto; }
+.p3-jarval-txt{ margin:12px 0 0; max-width:62ch; font-size:15px; line-height:1.6; color:var(--texto-2); }
+.p3-jarval-dib{ margin:24px 0 14px; font-family:var(--body); font-weight:600; font-size:14px; color:var(--texto); }
+.p3-jarval-pasos{ align-self:stretch; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+.p3-jarval-pasos li{ position:relative; display:flex; flex-direction:column; gap:10px; font-size:14px; line-height:1.45; color:var(--texto-2); }
+.p3-jarval-pasos b{ display:block; margin-bottom:2px; font-weight:600; font-size:15px; color:var(--texto); }
+/* línea que une cada paso con el siguiente */
+.p3-jarval-pasos li:not(:last-child)::after{ content:""; position:absolute; top:17px; left:46px; right:-20px; height:2px; border-radius:2px; background:color-mix(in srgb, var(--acento) 55%, transparent); }
+.p3-jarval .p3-btn{ margin-top:22px; }
+.p3-caso-proximo{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:14px; padding:clamp(24px,3vw,36px); border-radius:20px;
+  border:1px dashed color-mix(in srgb, var(--acento) 50%, transparent); }
+.p3-caso-proximo p{ margin:0; font-size:15px; line-height:1.55; color:var(--texto-2); }
+@media(max-width:980px){ .p3-casos-mas{ grid-template-columns:1fr; } }
+@media(max-width:639px){
+  .p3-jarval-pasos{ grid-template-columns:1fr; gap:22px; }
+  .p3-jarval-pasos li{ flex-direction:row; gap:14px; }
+  .p3-jarval-pasos li:not(:last-child)::after{ top:40px; bottom:-18px; left:17px; right:auto; width:2px; height:auto; }
+}
+
 /* ---------- barra fija de celular ---------- */
 .p3-fija{ display:none; }
 

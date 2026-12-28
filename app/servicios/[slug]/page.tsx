@@ -159,7 +159,7 @@ export default async function ServicioPage({ params }: Props) {
         )}
 
         {/* Caso real (VyR) */}
-        {s.casoVyR && <Caso id="caso" compacto />}
+        {s.casoVyR && <Caso id="caso" />}
 
         {/* Preguntas frecuentes */}
         <Faq preguntas={s.faq} titulo="Preguntas frecuentes" />
