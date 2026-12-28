@@ -32,7 +32,7 @@ const JUNTOS: [string, string, string][] = [
 ];
 
 export default function PlanVivo() {
-  const { items, nivel, tiene, agregar, quitar, elegirNivel, enviar, conCodigo } = usePlan();
+  const { items, nivel, tiene, agregar, quitar, elegirNivel, enviar, conCodigo, nombre, ponerNombre } = usePlan();
   const [vista, setVista] = useState(SLUG_ATENCION);      // servicio que muestra la pantalla
   const pantallaRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -79,6 +79,12 @@ export default function PlanVivo() {
         <span className="p3-eyebrow">Planes</span>
         <h2 className="p3-h2">Arma tu plan y míralo funcionar.</h2>
         <p className="p3-p">Desde {dolares(DESDE.impl)} de implementación y {dolares(DESDE.mensual)} al mes. Toca lo que necesitas: la pantalla te muestra cómo trabajaría y el precio se suma solo.</p>
+
+        <div className="pv-nombre">
+          <label htmlFor="pv-nombre">¿Cómo se llama tu negocio? <small>(opcional, para verlo en la pantalla)</small></label>
+          <input id="pv-nombre" type="text" maxLength={40} autoComplete="organization" placeholder="Ej.: Panadería Sol" defaultValue={nombre}
+            onChange={(e) => { ponerNombre(e.target.value); if (vista !== SLUG_ATENCION && vista !== SLUG_WEBS) setVista(SLUG_ATENCION); }} />
+        </div>
 
         <div className="pv">
           <div className="pv-pantalla" ref={pantallaRef}>

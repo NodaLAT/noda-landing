@@ -99,7 +99,7 @@
 .p3-eb-star{ fill:var(--acento); stroke:none; }
 .p3-hero-h1{ font-family:var(--display); font-weight:700; font-size:clamp(40px,7.2vw,72px); line-height:1.03;
   letter-spacing:-.04em; margin:0 0 24px; max-width:none; }
-.p3-mask{ display:block; overflow:hidden; padding-bottom:.04em; }
+.p3-mask{ display:block; overflow:hidden; padding-bottom:.2em; margin-bottom:-.16em; }
 .p3-mask-in{ display:block; }
 .p3-hero-pie{ display:flex; align-items:center; justify-content:space-between; gap:24px 40px; flex-wrap:wrap; }
 .p3-hero-sub{ font-weight:600; font-size:clamp(16px,2vw,19px); line-height:1.45; color:var(--texto-2);

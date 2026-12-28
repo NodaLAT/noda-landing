@@ -1,5 +1,6 @@
 import type { Icono } from "@/lib/servicios";
 import ChatMini, { Check2 } from "./ChatMini";
+import Navegador from "./Navegador";
 
 // Vistas previas de las tarjetas de /servicios: decorativas (aria-hidden), solo HTML/CSS/SVG, sin imágenes.
 // Todas llevan la etiqueta "Demo" y usan negocios y personas FICTICIOS (Ferretería El Tornillo, Taller AutoPro,
@@ -152,28 +153,6 @@ function Barras() {
         {BARRAS.map((h, i) => <rect key={i} x={i * 28 + 1} y={60 - h * .7} width="12" height={h * .7} rx="2" className="bv-rep-barra" style={v(i)} />)}
         <path d={LINEA} pathLength={1} className="bv-rep-linea" />
       </svg>
-    </div>
-  );
-}
-
-// Webs: navegador claro con la web ficticia "Café La Ronda", botón flotante de WhatsApp y su resultado de búsqueda.
-function Navegador() {
-  return (
-    <div className="bv-webs">
-      <div className="bv-nav">
-        <span className="bv-nav-barra"><i /><i /><i /><b>cafelaronda.com</b><Demo /></span>
-        <span className="bv-sitio">
-          <span className="bv-sitio-top"><b>Café La Ronda</b><span><i /><i /><i /></span></span>
-          <span className="bv-sitio-t">Café de altura y desayunos todo el día</span>
-          <span className="bv-sitio-btns"><em>Ver el menú</em><em className="is-borde">Reservar</em></span>
-        </span>
-        <span className="bv-wa-flota"><IconoWhatsApp size={15} /></span>
-      </div>
-      <div className="bv-serp">
-        <span className="bv-serp-url">cafelaronda.com › menu</span>
-        <span className="bv-serp-t">Café La Ronda | Desayunos y café de altura</span>
-        <span className="bv-serp-d">Pide tu desayuno o reserva tu mesa. Te respondemos al instante por WhatsApp.</span>
-      </div>
     </div>
   );
 }

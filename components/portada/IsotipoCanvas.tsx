@@ -2,20 +2,22 @@
 
 import { useEffect, useRef } from "react";
 import { ISOTIPO_PUNTOS } from "@/lib/isotipo-puntos";
-import { montarLienzo, leerColores, reducirMovimiento, observarTema } from "./lienzo";
+import { figurasPuntos } from "@/lib/figuras-puntos";
+import { montarLienzo, trasCargar, leerColores, reducirMovimiento, observarTema } from "./lienzo";
 
 // Isotipo hecho de partículas (canvas a todo el hero). Decorativo (aria-hidden).
 // Tamaño: ~55 % del ancho en computadora (máx. 820 px) y ~85 % en celular, sin deformar,
 // limitado al espacio libre entre la cabecera y el título (puede rozar la etiqueta, nunca el título).
-// Entrada escalonada con estelas, ciclo formado/disperso y dispersión por scroll.
+// Entrada escalonada con estelas; luego los puntos pasan del isotipo a un chat, un calendario y un precio, y vuelven.
+// Al bajar por la página se dispersan.
 const ENTRADA_FIN = 5.5;           // s: a los 5.5 s el isotipo está completo
-const CICLO = 8.9;                 // formado 4 + transición 1.2 + disperso 2.5 + reforma 1.2
+const CICLO = 8.9;                 // isotipo 4 + transición 1.2 + figura 2.5 + vuelta 1.2
 const EXT_Y = Math.max(...ISOTIPO_PUNTOS.map((p) => Math.abs(p[1])));   // semialto normalizado (semiancho = 1)
 
 export default function IsotipoCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
+  useEffect(() => trasCargar(() => {
     const canvas = ref.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d")!;
@@ -35,6 +37,11 @@ export default function IsotipoCanvas() {
       edelay: ((nx + 1) / 2) * 3.7 + Math.random() * 0.25, edur: 1.25 + Math.random() * 0.25,
       x: 0, y: 0, vx: 0, vy: 0, px: 0, py: 0, op: reduce ? 1 : 0,
     }));
+    // figuras (chat, calendario, precio): se calculan una vez, después de la entrada, para no frenar la carga.
+    // orden[i] = puesto del punto i de izquierda a derecha
+    let figuras: Float32Array[] | null = null;
+    const orden = new Uint16Array(pts.length);
+    pts.map((_, i) => i).sort((a, b) => pts[a].nx - pts[b].nx).forEach((i, puesto) => { orden[i] = puesto; });
     const NPOLVO = 140;
     const polvo = Array.from({ length: NPOLVO }, () => ({ x: 0, y: 0, s: 0.6 + Math.random() * 1.1, v: 4 + Math.random() * 10, a: 0.04 + Math.random() * 0.1 }));
 
@@ -105,11 +112,16 @@ export default function IsotipoCanvas() {
       ctx.globalAlpha = 1;
 
       // dispersión fuera de la entrada: scroll (prioridad) o ciclo
-      let s = 0;
-      if (!reduce && entradaLista) s = scrollS > 0.01 ? scrollS : cicloS((t - cicloT0) % CICLO);
+      let s = 0, figura: Float32Array | undefined;
+      if (!reduce && entradaLista) {
+        const porScroll = scrollS > 0.01;
+        s = porScroll ? scrollS : cicloS((t - cicloT0) % CICLO);
+        if (!porScroll && s > 0) { figuras ??= figurasPuntos(pts.length); figura = figuras[Math.floor((t - cicloT0) / CICLO) % 3]; }
+      }
 
       // 1) actualizar posiciones (guardando la previa para la estela)
-      for (const p of pts) {
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
         p.px = p.x; p.py = p.y;
         if (reduce) { p.x = p.hx; p.y = p.hy; p.op = 1; continue; }
         if (entrando) {
@@ -118,7 +130,8 @@ export default function IsotipoCanvas() {
           else if (local < p.edur) { const e = eOut(local / p.edur); p.x = p.ex + (p.hx - p.ex) * e; p.y = p.ey + (p.hy - p.ey) * e; p.op = Math.min(1, (local / p.edur) * 2.2); }
           else { p.x = p.hx; p.y = p.hy; p.op = 1; }
         } else {
-          let tx = p.hx + (p.sx - p.hx) * s, ty = p.hy + (p.sy - p.hy) * s;
+          const dx0 = figura ? cx + figura[orden[i] * 2] * R : p.sx, dy0 = figura ? cy + figura[orden[i] * 2 + 1] * R : p.sy;
+          let tx = p.hx + (dx0 - p.hx) * s, ty = p.hy + (dy0 - p.hy) * s;
           if (mouse.activo && s < 0.6) { const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy; if (d2 < 110 * 110) { const d = Math.sqrt(d2) || 1, f = (110 - d) / 110; tx += (dx / d) * f * 55; ty += (dy / d) * f * 55; } }
           const k = 70, damp = 12;
           p.vx += (tx - p.x) * k * (1 / 60) - p.vx * damp * (1 / 60);
@@ -141,11 +154,12 @@ export default function IsotipoCanvas() {
       }
 
       // 3) puntos (+ destello al llegar)
+      const tonos = [0, 1, 2].map((to) => rgba(colTono(to), 1));
       for (const p of pts) {
         if (p.op < 0.02) continue;
-        let a = (p.to === 0 ? 0.95 : p.to === 1 ? 0.85 : 0.7) * p.op * (1 - s * 0.3);
+        let a = (p.to === 0 ? 0.95 : p.to === 1 ? 0.85 : 0.7) * p.op * (figura ? 1 : 1 - s * 0.3);
         ctx.globalAlpha = Math.min(1, a);
-        ctx.fillStyle = rgba(colTono(p.to), 1);
+        ctx.fillStyle = tonos[p.to];
         ctx.fillRect(p.x - 1.1, p.y - 1.1, 2.2, 2.2);
         if (entrando) { const local = te - p.edelay; if (local > p.edur && local < p.edur + 0.14) { ctx.globalAlpha = (1 - (local - p.edur) / 0.14) * 0.9; ctx.fillStyle = col.destacado; ctx.beginPath(); ctx.arc(p.x, p.y, 3.4, 0, Math.PI * 2); ctx.fill(); } }
       }
@@ -170,7 +184,7 @@ export default function IsotipoCanvas() {
       window.removeEventListener("scroll", onScroll);
       canvas.removeEventListener("pointermove", mv); canvas.removeEventListener("pointerleave", ml);
     };
-  }, []);
+  }), []);
 
   return <canvas ref={ref} className="p3-hero-canvas" aria-hidden="true" />;
 }

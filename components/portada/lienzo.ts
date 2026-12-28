@@ -1,9 +1,25 @@
 // Utilidades de canvas para la portada. Centraliza el rendimiento:
-//  - DPR limitado a 2
+//  - DPR limitado a 2 (1.5 en celular)
 //  - tamaño con ResizeObserver (no solo resize)
 //  - bucle que arranca tras la primera pintura
 //  - se pausa cuando el canvas no está en pantalla (IntersectionObserver)
 //    o la pestaña está oculta (visibilitychange)
+
+// Arranca un dibujo decorativo cuando la página ya cargó y el navegador está libre: el texto y los botones van
+// primero. Devuelve la función de limpieza para useEffect.
+export function trasCargar(montar: () => void | (() => void)): () => void {
+  let quitar: void | (() => void), cancelado = false, id = 0;
+  const conIdle = "requestIdleCallback" in window;          // Safari no lo tiene
+  const listo = () => { if (!cancelado) quitar = montar(); };
+  const alCargar = () => { id = conIdle ? window.requestIdleCallback(listo, { timeout: 2000 }) : window.setTimeout(listo, 300); };
+  if (document.readyState === "complete") alCargar(); else window.addEventListener("load", alCargar, { once: true });
+  return () => {
+    cancelado = true;
+    window.removeEventListener("load", alCargar);
+    if (conIdle) window.cancelIdleCallback(id); else window.clearTimeout(id);
+    quitar?.();
+  };
+}
 
 export type Lienzo = { destruir: () => void };
 
@@ -14,7 +30,7 @@ export function montarLienzo(
 ): Lienzo {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { destruir: () => {} };
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.5 : 2);
   let w = 0, h = 0;
 
   const resize = () => {

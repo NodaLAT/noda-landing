@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePlan } from "@/components/plan/PlanProvider";
 import { CONVERSACIONES } from "@/lib/conversaciones";
 
 // Chat de la tarjeta de Atención 24/7 (/servicios), con el estilo de WhatsApp en modo oscuro.
@@ -13,6 +14,16 @@ const M = CONVERSACIONES.atiende.mensajes.map((m) => ({ de: m.de, hora: m.hora, 
 // Orden en pantalla: los 3 primeros mensajes, la tarjeta del producto y la última respuesta.
 const PIEZAS = [M[0], M[1], M[2], { de: "producto" as const, hora: M[3].hora, texto: "" }, M[3]];
 const INICIAL = 2;
+
+// Con el nombre que la persona escribió en Planes: conversación general, que sirve para cualquier negocio.
+const piezasDe = (nombre: string): { de: string; hora: string; texto: string }[] => [
+  { de: "cliente", hora: "22:47", texto: "Hola, ¿me ayudan con un precio?" },
+  { de: "bot", hora: "22:47", texto: `¡Hola! Gracias por escribir a ${nombre}. Claro, ¿qué necesitas?` },
+  { de: "cliente", hora: "22:48", texto: "Saber qué incluye y cuánto cuesta." },
+  { de: "bot", hora: "22:48", texto: "Te paso la información ahora mismo." },
+  { de: "bot", hora: "22:48", texto: "¿Quieres que te contacte alguien del equipo?" },
+];
+const iniciales = (nombre: string) => nombre.split(/\s+/).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 
 // Doble check (dibujo, no texto): gris claro = entregado; azul #53bdeb = leído.
 export function Check2({ clase = "" }: { clase?: string }) {
@@ -42,6 +53,8 @@ function Taladro() {
 
 export default function ChatMini() {
   const ref = useRef<HTMLDivElement>(null);
+  const { nombre } = usePlan();
+  const piezas = nombre ? piezasDe(nombre) : PIEZAS;
   const [e, setE] = useState<Estado>({ n: INICIAL, escribiendo: false, leido: true, saliendo: false });
 
   useEffect(() => {
@@ -88,16 +101,16 @@ export default function ChatMini() {
   return (
     <div className={`bv-wa${e.saliendo ? " is-saliendo" : ""}`} ref={ref}>
       <div className="bv-wa-cab">
-        <span className="bv-wa-av">ET</span>
+        <span className="bv-wa-av">{nombre ? iniciales(nombre) : "ET"}</span>
         <span className="bv-wa-quien">
-          <b>Ferretería El Tornillo</b>
+          <b>{nombre || "Ferretería El Tornillo"}</b>
           <small className={e.escribiendo ? "is-escribiendo" : undefined}>{e.escribiendo ? "escribiendo…" : "en línea"}</small>
         </span>
         <span className="bv-demo bv-demo--wa">Demo</span>
       </div>
       <div className="bv-wa-chat">
         <span className="bv-wa-fecha">Hoy</span>
-        {PIEZAS.slice(0, e.n).map((m, k) => m.de === "producto" ? (
+        {piezas.slice(0, e.n).map((m, k) => m.de === "producto" ? (
           <div key={k} className="bv-wa-m bv-wa-m--bot bv-wa-prod">
             <span className="bv-wa-prod-img"><Taladro /></span>
             <span className="bv-wa-prod-t">Taladro inalámbrico 20V · <b>$89,90</b></span>

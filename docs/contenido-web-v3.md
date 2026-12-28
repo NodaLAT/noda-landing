@@ -1,5 +1,5 @@
 CONTENIDO — WEB NODA v3
-Versión: 28 dic 2026 (Fase 3: código NODA10)
+Versión: 28 dic 2026 (Fase 4: extras y ajustes finales)
 
 ══════════════════════════════════════════════
 DATOS GENERALES
@@ -44,10 +44,12 @@ PÁGINA DE INICIO
 • Subtítulo: "Respondemos, agendamos y cotizamos por ti en WhatsApp, las 24 horas, con IA."
 • Precio: "Bot de WhatsApp desde $390 + $59/mes" · "Página web desde $450 + $29/mes"
 • Botones: "Cotiza por WhatsApp" · "Ver planes"
+• Dibujo: los puntos del isotipo forman un chat, un calendario y un precio, y vuelven al isotipo.
 • Barra fija en celular (todas las páginas): precio "desde" o total del plan, y botón "WhatsApp".
 
 2. EL PROBLEMA
 • Título: "Tus clientes escriben a toda hora. Tu equipo no puede estar en todas."
+• Hora real de Ecuador: "Son las [hora] en Quito. ¿Quién responde tu WhatsApp?"
 • Texto: "Mensajes sin responder, citas que se olvidan, cotizaciones que tardan. Cada una es una venta que se va a la competencia."
 • Cifras:
   – 7x · más probabilidad de concretar una oportunidad de venta si respondes en la primera hora. · Fuente: Harvard Business Review
@@ -59,6 +61,8 @@ PÁGINA DE INICIO
 • Texto: "Desde $290 de implementación y $29 al mes. Toca lo que necesitas: la pantalla te muestra cómo trabajaría y el precio se suma solo."
 • Principales: Bot de WhatsApp 24/7 · Webs con IA. "Súmale a tu plan": Agendamiento, Cotizaciones, Interpretación con IA, CRM, Reportes y Apps a medida.
 • Cada servicio muestra su propia pantalla con etiqueta "Demo" (chat, web, calendario, proforma, documento con nota médica, tablero, panel).
+• Nombre del negocio (opcional): "¿Cómo se llama tu negocio?". Aparece en el chat y en la web de ejemplo, y va en el mensaje de WhatsApp como "Mi negocio: ...". No se guarda.
+  – Con nombre, el chat de ejemplo es general: "Hola, ¿me ayudan con un precio?" · "¡Hola! Gracias por escribir a [negocio]. Claro, ¿qué necesitas?" · "Saber qué incluye y cuánto cuesta." · "Te paso la información ahora mismo." · "¿Quieres que te contacte alguien del equipo?"
 • "Juntos" (al combinar):
   – Atención + web: tu web trae la visita y el asistente la atiende por WhatsApp.
   – Atención + CRM: cada persona que escribe por WhatsApp entra sola a tu CRM.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { montarLienzo, leerColores, reducirMovimiento } from "@/components/portada/lienzo";
+import { trasCargar, montarLienzo, leerColores, reducirMovimiento } from "@/components/portada/lienzo";
 
 // Red de nodos ("plexus") detrás del encabezado y la grilla de /servicios. Decorativa (aria-hidden).
 // - El lienzo es "sticky" y mide lo que la pantalla (ver .p3-plexus-zona): solo dibuja lo visible.
@@ -58,7 +58,7 @@ function sprite(rgb: [number, number, number], nivel: number) {
 export default function RedPlexus() {
   const ref = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
+  useEffect(() => trasCargar(() => {
     const canvas = ref.current;
     const zona = canvas?.parentElement;
     if (!canvas || !zona) return;
@@ -343,7 +343,7 @@ export default function RedPlexus() {
       zona.removeEventListener("pointerout", fuera);
       zona.removeEventListener("focusin", entrar);
     };
-  }, []);
+  }), []);
 
   return <canvas ref={ref} className="p3-plexus" aria-hidden="true" />;
 }

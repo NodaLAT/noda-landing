@@ -19,6 +19,8 @@ type PlanCtx = {
   quitar: (slug: string) => void;
   elegirNivel: (nivel: Nivel) => void;                      // cambia el nivel de todo el plan
   vaciar: () => void;
+  nombre: string;                                           // nombre del negocio para las demos (no se guarda)
+  ponerNombre: (nombre: string) => void;
   conCodigo: boolean;                                       // código de descuento aplicado
   aplicarCodigo: (texto: string) => boolean;                // false = código no válido
   quitarCodigo: () => void;
@@ -44,6 +46,7 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
   const [items, setItems] = useState<ItemPlan[]>([]);
   const [nivel, setNivel] = useState<Nivel>(NIVEL_INICIAL);
   const [listo, setListo] = useState(false);          // ya se leyó localStorage
+  const [nombre, setNombre] = useState("");
   const [conCodigo, setConCodigo] = useState(false);
   const [aviso, setAviso] = useState(false);          // "Agregado a tu plan"
   const [panelAbierto, setPanelAbierto] = useState(false);
@@ -81,6 +84,7 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
 
   const quitar = useCallback((slug: string) => setItems((xs) => xs.filter((i) => i.slug !== slug)), []);
   const vaciar = useCallback(() => setItems([]), []);
+  const ponerNombre = useCallback((x: string) => setNombre(x.replace(/\s+/g, " ").trim().slice(0, 40)), []);
   const aplicarCodigo = useCallback((texto: string) => {
     if (!esCodigo(texto)) return false;
     setConCodigo(true);
@@ -92,8 +96,8 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
     try { localStorage.removeItem(CLAVE_CODIGO); } catch { /* solo en memoria */ }
   }, []);
   const enviar = useCallback(() => {
-    if (items.length) window.open(whatsappLink(mensajePlan(items, nuevoCodigo(), conCodigo)), "_blank", "noopener");
-  }, [items, conCodigo]);
+    if (items.length) window.open(whatsappLink(mensajePlan(items, nuevoCodigo(), conCodigo, nombre ? [`Mi negocio: ${nombre}`] : [])), "_blank", "noopener");
+  }, [items, conCodigo, nombre]);
 
   const abrirPanel = useCallback(() => setPanelAbierto(true), []);
   const cerrarPanel = useCallback(() => setPanelAbierto(false), []);
@@ -101,7 +105,7 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
   useEffect(() => () => window.clearTimeout(tiempo.current), []);
 
   return (
-    <Ctx.Provider value={{ items, nivel, tiene, agregar, quitar, elegirNivel, vaciar, conCodigo, aplicarCodigo, quitarCodigo, enviar, panelAbierto, abrirPanel, cerrarPanel }}>
+    <Ctx.Provider value={{ items, nivel, tiene, agregar, quitar, elegirNivel, vaciar, nombre, ponerNombre, conCodigo, aplicarCodigo, quitarCodigo, enviar, panelAbierto, abrirPanel, cerrarPanel }}>
       {children}
       <PanelPlan />
       {listo && createPortal(

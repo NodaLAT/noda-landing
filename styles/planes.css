@@ -19,6 +19,20 @@
 .p3-niv-op input:focus-visible + span{ outline:2px solid var(--texto); outline-offset:1px; }
 .p3-niv--chico > .p3-niv-op > span{ min-height:40px; font-size:14px; }
 
+/* hora real de Quito (sección El problema) */
+.p3-hora{ margin:16px 0 0; font-weight:600; font-size:clamp(18px,2.2vw,24px); line-height:1.35; color:var(--destacado); font-variant-numeric:tabular-nums; }
+.p3-hora b{ font-weight:700; color:var(--acento-claro); }
+.p3-hora-h{ display:inline-block; }
+
+/* nombre del negocio para las demos */
+.pv-nombre{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:22px; }
+.pv-nombre label{ font-weight:600; font-size:15px; color:var(--texto); }
+.pv-nombre small{ font-weight:400; font-size:13.5px; color:var(--texto-3); }
+.pv-nombre input{ flex:1 1 220px; max-width:360px; min-height:46px; padding:8px 14px; border-radius:12px; border:1px solid var(--texto-3); background:#0a0f10; color:var(--texto); font:inherit; font-size:16px; }
+.pv-nombre input::placeholder{ color:var(--texto-3); }
+.pv-nombre input:focus-visible{ outline:2px solid var(--acento); outline-offset:1px; }
+@media(max-width:639px){ .p3-hora-h{ display:block; } }
+
 /* ---------- plan en vivo ---------- */
 .pv-sec .p3-h2{ max-width:none; }
 .pv{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); grid-template-areas:"elige pantalla";
@@ -197,4 +211,9 @@
 @media(max-width:760px){
   .p3-hero-eyebrow{ max-width:100%; padding:8px 12px; gap:6px; background:#101516; white-space:nowrap; font-size:clamp(10.5px,3vw,12.5px); letter-spacing:.02em; }
   html:not([data-barra="cerrada"]) .p3:has(.p3-barra) .p3-hero{ padding-top:calc(140px + 60vw); }
+}
+
+/* celular: los textos de la portada se ven de una vez; su animación de entrada frenaba la carga */
+@media(max-width:760px){
+  .p3-hero .p3-anim{ animation:none; }
 }
