@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { createPortal } from "react-dom";
 import { CLAVE_PLAN, NIVEL_INICIAL, mensajePlan, normalizar, nuevoCodigo, type ItemPlan } from "@/lib/plan";
 import type { Nivel } from "@/lib/precios";
+import { CLAVE_CODIGO, CODIGO, esCodigo } from "@/lib/oferta";
 import { whatsappLink } from "@/lib/site";
 import PanelPlan from "./PanelPlan";
 
@@ -18,6 +19,9 @@ type PlanCtx = {
   quitar: (slug: string) => void;
   elegirNivel: (nivel: Nivel) => void;                      // cambia el nivel de todo el plan
   vaciar: () => void;
+  conCodigo: boolean;                                       // código de descuento aplicado
+  aplicarCodigo: (texto: string) => boolean;                // false = código no válido
+  quitarCodigo: () => void;
   enviar: () => void;                                       // abre WhatsApp con el plan
   panelAbierto: boolean;                                    // panel lateral del plan (el "carrito")
   abrirPanel: () => void;
@@ -40,6 +44,7 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
   const [items, setItems] = useState<ItemPlan[]>([]);
   const [nivel, setNivel] = useState<Nivel>(NIVEL_INICIAL);
   const [listo, setListo] = useState(false);          // ya se leyó localStorage
+  const [conCodigo, setConCodigo] = useState(false);
   const [aviso, setAviso] = useState(false);          // "Agregado a tu plan"
   const [panelAbierto, setPanelAbierto] = useState(false);
   const tiempo = useRef<number | undefined>(undefined);
@@ -49,6 +54,7 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
     const guardado = leer();
     setItems(guardado);
     if (guardado.length) setNivel(guardado[0].nivel);
+    try { setConCodigo(esCodigo(localStorage.getItem(CLAVE_CODIGO) ?? "")); } catch { /* sin almacenamiento */ }
     setListo(true);
   }, []);
 
@@ -75,9 +81,19 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
 
   const quitar = useCallback((slug: string) => setItems((xs) => xs.filter((i) => i.slug !== slug)), []);
   const vaciar = useCallback(() => setItems([]), []);
+  const aplicarCodigo = useCallback((texto: string) => {
+    if (!esCodigo(texto)) return false;
+    setConCodigo(true);
+    try { localStorage.setItem(CLAVE_CODIGO, CODIGO); } catch { /* solo en memoria */ }
+    return true;
+  }, []);
+  const quitarCodigo = useCallback(() => {
+    setConCodigo(false);
+    try { localStorage.removeItem(CLAVE_CODIGO); } catch { /* solo en memoria */ }
+  }, []);
   const enviar = useCallback(() => {
-    if (items.length) window.open(whatsappLink(mensajePlan(items, nuevoCodigo())), "_blank", "noopener");
-  }, [items]);
+    if (items.length) window.open(whatsappLink(mensajePlan(items, nuevoCodigo(), conCodigo)), "_blank", "noopener");
+  }, [items, conCodigo]);
 
   const abrirPanel = useCallback(() => setPanelAbierto(true), []);
   const cerrarPanel = useCallback(() => setPanelAbierto(false), []);
@@ -85,7 +101,7 @@ export default function PlanProvider({ children }: { children: React.ReactNode }
   useEffect(() => () => window.clearTimeout(tiempo.current), []);
 
   return (
-    <Ctx.Provider value={{ items, nivel, tiene, agregar, quitar, elegirNivel, vaciar, enviar, panelAbierto, abrirPanel, cerrarPanel }}>
+    <Ctx.Provider value={{ items, nivel, tiene, agregar, quitar, elegirNivel, vaciar, conCodigo, aplicarCodigo, quitarCodigo, enviar, panelAbierto, abrirPanel, cerrarPanel }}>
       {children}
       <PanelPlan />
       {listo && createPortal(

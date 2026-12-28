@@ -3,6 +3,7 @@ import DatosEstructurados from "@/components/DatosEstructurados";
 import PlanProvider from "@/components/plan/PlanProvider";
 import { Analytics } from "@vercel/analytics/next";
 import { Poppins } from "next/font/google";
+import { CLAVE_BARRA } from "@/lib/oferta";
 import { ES_PRODUCCION, SITE_URL } from "@/lib/seo";
 import "@/styles/design-system.css";
 import "@/styles/globals.css";
@@ -29,10 +30,16 @@ export const viewport: Viewport = {
   themeColor: "#000000",
 };
 
+// Antes de pintar: si la persona cerró la barra de la oferta, la mantiene oculta.
+const SCRIPT_BARRA = `try{if(localStorage.getItem("${CLAVE_BARRA}")==="cerrada")document.documentElement.setAttribute("data-barra","cerrada")}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // data-tema: tema de color de la PORTADA. Cambiar "neutro" por "teal" aquí cambia toda la paleta.
   return (
     <html lang="es" data-scroll-behavior="smooth" data-tema="mixto" className={poppins.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_BARRA }} />
+      </head>
       <body>
         {/* Fondo "luz desenfocada": solo se ve con el tema mixto en la portada (ver design-system.css) */}
         <div className="fondo-luz" aria-hidden="true"><span className="fondo-luz-a" /><span className="fondo-luz-b" /></div>

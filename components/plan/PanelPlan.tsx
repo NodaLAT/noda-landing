@@ -13,7 +13,7 @@ import { usePlan } from "./PlanProvider";
 // que /plan y el envío por WhatsApp (mismo mensaje y código). Se cierra con la X, el fondo y Escape;
 // mientras está abierto el fondo no se desplaza y el foco queda atrapado dentro.
 export default function PanelPlan() {
-  const { items, quitar, enviar, panelAbierto, cerrarPanel } = usePlan();
+  const { items, quitar, enviar, conCodigo, panelAbierto, cerrarPanel } = usePlan();
   const [montado, setMontado] = useState(false);
   const cajaRef = useRef<HTMLDivElement>(null);
   const cerrarRef = useRef<HTMLButtonElement>(null);
@@ -44,7 +44,7 @@ export default function PanelPlan() {
 
   if (!montado || !panelAbierto) return null;
 
-  const r = calcularPlan(items);
+  const r = calcularPlan(items, conCodigo);
 
   return createPortal(
     <div className="p3-panel-plan">

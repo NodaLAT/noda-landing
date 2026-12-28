@@ -6,6 +6,8 @@ import Link from "next/link";
 import { WHATSAPP_URL } from "@/lib/site";
 import { SERVICIOS } from "@/lib/servicios";
 import { PRECIOS, RUTA_COTIZADOR, SLUG_ATENCION, SLUG_WEBS, montoCorto } from "@/lib/precios";
+import { CODIGO, HAY_OFERTA, OFERTA } from "@/lib/oferta";
+import BarraOferta from "@/components/precios/BarraOferta";
 import { RUTA_PLAN } from "@/lib/plan";
 import { usePlan } from "@/components/plan/PlanProvider";
 import { IconoServicio } from "./Iconos";
@@ -116,6 +118,7 @@ export default function HeaderPortada() {
 
   return (
     <header className={`p3-nav${scrolled ? " scrolled" : ""}`}>
+      <BarraOferta />
       <div className="p3-nav-in">
         <a href="/#" className="p3-logo" aria-label="Noda — inicio">
           <img src="/logo-noda.webp" alt="Noda" width={439} height={150} />
@@ -141,6 +144,7 @@ export default function HeaderPortada() {
                 <div className="p3-menu-intro-top">
                   <p className="p3-menu-intro-t">{TITULO_PANEL}</p>
                   <ul className="p3-menu-datos">
+                    {HAY_OFERTA && <li>{OFERTA} con el código <b>{CODIGO}</b></li>}
                     <li>Bot de WhatsApp desde <b>{montoCorto(PRECIOS[SLUG_ATENCION].basico)}</b></li>
                     <li>Página web desde <b>{montoCorto(PRECIOS[SLUG_WEBS].basico)}</b></li>
                   </ul>
@@ -211,6 +215,7 @@ export default function HeaderPortada() {
           <Link href={RUTA_PLAN} className="p3-pill p3-movil-plan" onClick={irAlPlan}>
             Arma tu plan {enPlan > 0 && <span className="p3-plan-cuenta" aria-hidden="true">{enPlan}</span>}
           </Link>
+          {HAY_OFERTA && <p className="p3-movil-oferta">{OFERTA} con el código <b>{CODIGO}</b></p>}
           <a href={WHATSAPP_URL} className="p3-btn p3-btn-acento" onClick={() => setAbierto(false)}>Cotiza por WhatsApp</a>
         </nav>
         </div>,

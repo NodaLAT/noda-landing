@@ -184,11 +184,7 @@ ol.p3-pasos{ list-style:none; padding:0; margin-top:8px; }
 
 /* =====================================================================
    PRECIOS (lib/precios.ts). Montos en crema, Poppins 600.
-   Con <html data-oferta="fin"> se oculta lo que depende de una oferta con fecha (.p3-con-oferta).
    ===================================================================== */
-.p3-sin-oferta{ display:none; }
-[data-oferta="fin"] .p3-con-oferta{ display:none !important; }
-[data-oferta="fin"] .p3-sin-oferta{ display:revert; }
 .p3-precio{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 .p3-precio-etq{ display:inline-block; font-weight:600; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
   color:var(--destacado); border:1px solid color-mix(in srgb, var(--destacado) 55%, transparent); border-radius:999px; padding:3px 9px; }
@@ -233,16 +229,28 @@ article.p3-tarjeta:has(.p3-tarjeta-enlace:focus-visible){ outline:2px solid var(
 .p3-barra-x{ flex:0 0 auto; display:grid; place-items:center; width:32px; height:32px; border-radius:8px; border:0;
   background:transparent; color:var(--cierre-titulo); cursor:pointer; }
 .p3-barra-x:hover{ background:color-mix(in srgb, var(--cierre-titulo) 12%, transparent); }
-[data-barra="cerrada"] .p3-barra, [data-oferta="fin"] .p3-barra{ display:none; }
+[data-barra="cerrada"] .p3-barra{ display:none; }
+.p3-barra-cod{ white-space:nowrap; text-decoration:underline; text-underline-offset:3px; }
+.p3-movil-oferta{ margin:6px 0 0; max-width:34ch; font-size:14.5px; line-height:1.45; text-align:center; color:var(--texto-2); }
+.p3-movil-oferta b{ font-weight:600; color:var(--destacado); }
+.p3-pf-oferta{ grid-column:1 / -1; font-weight:600; font-size:12.5px; line-height:1.35; color:var(--acento-claro); }
+.p3-oferta{ margin:0 0 18px; font-size:14.5px; line-height:1.5; color:var(--texto-2); }
+.p3-oferta b{ font-weight:600; color:var(--acento-claro); }
+.p3-codigo{ font-size:14.5px; line-height:1.5; color:var(--texto-2); }
+.p3-codigo label b, .p3-codigo-ok b{ font-weight:600; color:var(--destacado); }
+.p3-codigo-fila{ display:flex; gap:8px; margin:8px 0 6px; max-width:380px; }
+.p3-codigo input{ flex:1; min-width:0; min-height:44px; padding:8px 14px; border-radius:12px; border:1px solid var(--texto-3); background:#0a0f10; color:var(--texto); font:inherit; font-size:16px; }
+.p3-codigo input::placeholder{ color:var(--texto-3); }
+.p3-codigo input:focus-visible{ outline:2px solid var(--acento); outline-offset:1px; }
+.p3-codigo-ok, .p3-codigo-error{ margin:0; }
+.p3-codigo-error{ color:#ffb4a8; }
+.p3-codigo small{ font-size:13px; color:var(--texto-3); }
 
+/* celular: el texto puede ocupar 2 líneas; al bajar, la barra se recoge para dejar más pantalla */
 @media(max-width:980px){
-}
-.p3-barra-corto{ display:none; }
-/* celular: una sola línea con el texto corto */
-@media(max-width:639px){
-  .p3-barra-largo{ display:none; }
-  .p3-barra-corto{ display:inline; }
-  .p3-barra-txt{ font-size:12.5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .p3-barra-in{ padding-left:16px; }
+  .p3-barra-txt{ text-align:left; font-size:12px; }
+  .p3-nav.scrolled .p3-barra{ display:none; }
 }
 @media(prefers-reduced-motion:reduce){
   article.p3-tarjeta:hover{ transform:none; }

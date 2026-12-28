@@ -13,9 +13,9 @@ import { usePlan } from "./PlanProvider";
 // pueden mezclar); a la derecha el resumen fijo. En celular, el resumen es una barra compacta abajo que
 // se despliega (mismas clases que el cotizador: .p3-cot-resumen / .p3-cot-barra).
 export default function Plan() {
-  const { items, nivel, agregar, quitar, vaciar, enviar } = usePlan();
+  const { items, nivel, agregar, quitar, vaciar, enviar, conCodigo } = usePlan();
   const [detalle, setDetalle] = useState(false);     // celular: resumen desplegado
-  const r = calcularPlan(items);
+  const r = calcularPlan(items, conCodigo);
   const vacio = items.length === 0;
 
   return (

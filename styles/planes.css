@@ -65,6 +65,7 @@
 .pv-total-t{ flex:1; min-width:0; }
 .pv-total-t .p3-caja-t{ margin:0; }
 .pv-total-t p{ margin:4px 0 0; font-size:14px; line-height:1.45; color:var(--acento-claro); }
+.pv-sec .p3-codigo{ margin-top:18px; padding:16px; border:1px dashed color-mix(in srgb, var(--destacado) 45%, transparent); border-radius:16px; }
 .pv-montos{ display:flex; gap:28px; margin:0; }
 .pv-montos dt{ font-size:13px; color:var(--texto-2); }
 .pv-montos dd{ margin:0; font-family:var(--display); font-weight:600; font-size:28px; line-height:1.2; letter-spacing:-.02em; color:var(--destacado); font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -190,4 +191,10 @@
 @media(prefers-reduced-motion:reduce){
   .p3-niv-marca, .p3-niv-op > span, .pv-serv{ transition:none; }
   .pv-vista{ animation:none; }
+}
+
+/* celular: etiqueta del hero en una línea con fondo sólido; con la barra de oferta abierta, el hero baja lo mismo que la barra */
+@media(max-width:760px){
+  .p3-hero-eyebrow{ max-width:100%; padding:8px 12px; gap:6px; background:#101516; white-space:nowrap; font-size:clamp(10.5px,3vw,12.5px); letter-spacing:.02em; }
+  html:not([data-barra="cerrada"]) .p3:has(.p3-barra) .p3-hero{ padding-top:calc(140px + 60vw); }
 }

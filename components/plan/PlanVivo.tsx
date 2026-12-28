@@ -10,6 +10,7 @@ import { IconoServicio } from "@/components/portada/Iconos";
 import VistaActiva from "@/components/servicios/VistaActiva";
 import Numero from "@/components/precios/Numero";
 import SelectorNivel from "./SelectorNivel";
+import CodigoDescuento from "./CodigoDescuento";
 import AyudaPlan from "./AyudaPlan";
 import { usePlan } from "./PlanProvider";
 
@@ -31,11 +32,11 @@ const JUNTOS: [string, string, string][] = [
 ];
 
 export default function PlanVivo() {
-  const { items, nivel, tiene, agregar, quitar, elegirNivel, enviar } = usePlan();
+  const { items, nivel, tiene, agregar, quitar, elegirNivel, enviar, conCodigo } = usePlan();
   const [vista, setVista] = useState(SLUG_ATENCION);      // servicio que muestra la pantalla
   const pantallaRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
-  const r = calcularPlan(items);
+  const r = calcularPlan(items, conCodigo);
 
   // La pestaña activa siempre a la vista (la tira se desliza en horizontal).
   useEffect(() => {
@@ -120,6 +121,8 @@ export default function PlanVivo() {
           pantallaRef.current?.scrollIntoView({ block: "center", behavior: quieto ? "auto" : "smooth" });
         }} />
 
+        <CodigoDescuento descuento={r.descuento} />
+
         {/* total: en computadora acompaña abajo toda la sección; en celular lo hace la barra fija (BarraMovil) */}
         <div className="pv-total">
           <div className="pv-total-t">
@@ -133,8 +136,8 @@ export default function PlanVivo() {
           </div>
           {!vacio && !r.soloACotizar && (
             <dl className="pv-montos">
-              <div><dt>Implementación, pago único</dt><dd><Numero valor={r.impl} /></dd></div>
-              <div><dt>Mensualidad</dt><dd><Numero valor={r.mensual} />/mes</dd></div>
+              <div><dt>Implementación{r.descuento > 0 ? " con tu código" : ", pago único"}</dt><dd><Numero valor={r.impl} /></dd></div>
+              <div><dt>Mensualidad{r.descuento > 0 && ", primer mes gratis"}</dt><dd><Numero valor={r.mensual} />/mes</dd></div>
             </dl>
           )}
           {vacio

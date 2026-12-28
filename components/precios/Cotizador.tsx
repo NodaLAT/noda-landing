@@ -17,15 +17,15 @@ export default function Cotizador() {
   const [nivel, setNivel] = useState<Nivel>("basico");
   const [sistema, setSistema] = useState<string | null>(null);
   const [conWeb, setConWeb] = useState(false);
-  const { agregar } = usePlan();
+  const { agregar, conCodigo } = usePlan();
 
   const items = itemsCotizador(nivel, conWeb);
-  const r = calcularPlan(items);
+  const r = calcularPlan(items, conCodigo);
   const s = SISTEMAS.find((x) => x.id === sistema);
   const sugerido = s && nivelMayor(s.nivel, nivel) !== nivel ? s.nivel : null;   // el nivel elegido no alcanza para conectar
   const pedir = () => {
     const datos = [negocio && `Negocio: ${negocio}`, s && `Sistema que uso: ${s.nombre}`].filter((x): x is string => !!x);
-    window.open(whatsappLink(mensajePlan(items, nuevoCodigo(), datos)), "_blank", "noopener");
+    window.open(whatsappLink(mensajePlan(items, nuevoCodigo(), conCodigo, datos)), "_blank", "noopener");
   };
 
   return (

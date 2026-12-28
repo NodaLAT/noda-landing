@@ -7,6 +7,7 @@
 // cobran al precio del combo (COMBO_WEB_ATENCION) en vez de sumarse.
 // =====================================================================
 import { COMBO_WEB_ATENCION, SLUG_ATENCION, SLUG_WEBS, dolares, esNivel, infoNivel, precioDe, type Monto, type Nivel } from "./precios";
+import { CODIGO, HAY_OFERTA, PORCENTAJE, descuentoDe } from "./oferta";
 import { SERVICIOS } from "./servicios";
 
 export const CLAVE_PLAN = "noda-plan";                 // localStorage
@@ -19,9 +20,10 @@ export type Linea = { slug: string; nombre: string; nivel: Nivel; monto: Monto |
 
 export type ResultadoPlan = {
   lineas: Linea[];
-  impl: number;
+  impl: number;                                    // ya con el descuento del código, si se aplicó (la mensualidad no baja)
   mensual: number;
   combo: { nivel: Nivel; ahorro: Monto } | null;   // lo que baja frente a contratar los dos por separado
+  descuento: number;                               // lo que baja el código (0 = sin código)
   hayACotizar: boolean;
   soloACotizar: boolean;                           // el plan solo tiene servicios sin precio
 };
@@ -40,7 +42,7 @@ export function normalizar(datos: unknown): ItemPlan[] {
   });
 }
 
-export function calcularPlan(items: ItemPlan[]): ResultadoPlan {
+export function calcularPlan(items: ItemPlan[], conCodigo = false): ResultadoPlan {
   const lineas: Linea[] = items.map((i) => ({ slug: i.slug, nombre: corto(i.slug), nivel: i.nivel, monto: precioDe(i.slug)?.[i.nivel] ?? null }));
   let impl = lineas.reduce((t, l) => t + (l.monto?.impl ?? 0), 0);
   let mensual = lineas.reduce((t, l) => t + (l.monto?.mensual ?? 0), 0);
@@ -55,8 +57,10 @@ export function calcularPlan(items: ItemPlan[]): ResultadoPlan {
     mensual -= ahorro.mensual;
     combo = { nivel: bot.nivel, ahorro };
   }
+  const descuento = conCodigo && HAY_OFERTA ? descuentoDe(impl) : 0;   // después del combo
+  impl -= descuento;
   const hayACotizar = lineas.some((l) => !l.monto);
-  return { lineas, impl, mensual, combo, hayACotizar, soloACotizar: hayACotizar && lineas.every((l) => !l.monto) };
+  return { lineas, impl, mensual, combo, descuento, hayACotizar, soloACotizar: hayACotizar && lineas.every((l) => !l.monto) };
 }
 
 // Código de pedido: "NODA-" + 4 dígitos aleatorios (se genera al enviar).
@@ -64,11 +68,12 @@ export const nuevoCodigo = () => "NODA-" + String(Math.floor(1000 + Math.random(
 
 // Mensaje de WhatsApp: servicios, nivel y total elegidos (sin datos personales). Respeta los saltos de línea.
 // "datos" son respuestas del cotizador (tipo de negocio, sistema que usa).
-export function mensajePlan(items: ItemPlan[], codigo: string, datos: string[] = []): string {
-  const r = calcularPlan(items);
+export function mensajePlan(items: ItemPlan[], codigo: string, conCodigo: boolean, datos: string[] = []): string {
+  const r = calcularPlan(items, conCodigo);
   const total = r.soloACotizar ? ["Precio: a cotizar"] : [
+    ...(r.descuento ? [`Código ${CODIGO}: ${PORCENTAJE} % menos en la implementación (-${dolares(r.descuento)}) y primer mes de mensualidad gratis`] : []),
     `Implementación: ${dolares(r.impl)} (pago único)`,
-    `Mensualidad: ${dolares(r.mensual)}/mes`,
+    `Mensualidad: ${dolares(r.mensual)}/mes${r.descuento ? " desde el segundo mes" : ""}`,
     "Precios sin IVA.",
   ];
   return [

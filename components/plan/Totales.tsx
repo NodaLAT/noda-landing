@@ -2,6 +2,7 @@
 
 import { NOTA_PRECIOS, dolares, infoNivel, montoCorto } from "@/lib/precios";
 import type { ResultadoPlan } from "@/lib/plan";
+import CodigoDescuento from "./CodigoDescuento";
 import Numero from "@/components/precios/Numero";
 
 // Resumen de precios del plan. Lo comparten la portada (PlanVivo), /plan, el panel lateral y el
@@ -30,10 +31,11 @@ export default function Totales({ r }: { r: ResultadoPlan }) {
           <dd><span className="p3-monto p3-cot-grande">{r.soloACotizar ? "A cotizar" : <Numero valor={r.impl} />}</span></dd>
         </div>
         <div>
-          <dt>Mensualidad</dt>
+          <dt>Mensualidad{r.descuento > 0 && <small> (primer mes gratis)</small>}</dt>
           <dd><span className="p3-monto p3-cot-grande">{r.soloACotizar ? "A cotizar" : <><Numero valor={r.mensual} />/mes</>}</span></dd>
         </div>
       </dl>
+      {!r.soloACotizar && <CodigoDescuento descuento={r.descuento} />}
       {r.combo && (
         <p className="p3-cot-ahorro">
           Combo web + Atención 24/7: ahorras {dolares(r.combo.ahorro.impl)} en la implementación y {dolares(r.combo.ahorro.mensual)} cada mes.

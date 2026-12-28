@@ -10,8 +10,8 @@ import { usePlan } from "./PlanProvider";
 const BOT = PRECIOS[SLUG_ATENCION].basico;
 
 export default function BarraMovil() {
-  const { items, enviar, abrirPanel } = usePlan();
-  const r = calcularPlan(items);
+  const { items, enviar, abrirPanel, conCodigo } = usePlan();
+  const r = calcularPlan(items, conCodigo);
   return (
     <div className="p3-fija" role="region" aria-label="Precio y WhatsApp">
       {items.length === 0 ? (

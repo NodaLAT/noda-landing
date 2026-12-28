@@ -1,5 +1,5 @@
 CONTENIDO — WEB NODA v3
-Versión: 28 dic 2026 (Fase 2: precios en 3 niveles y plan en vivo)
+Versión: 28 dic 2026 (Fase 3: código NODA10)
 
 ══════════════════════════════════════════════
 DATOS GENERALES
@@ -380,5 +380,12 @@ CÓMO SE MUESTRAN
 • Nota junto a los precios: "Precios referenciales en USD, sin IVA. El precio final te lo confirmamos por escrito. El consumo de WhatsApp se paga aparte, directamente a Meta."
 • El mensaje de WhatsApp lleva los servicios, su nivel y el total.
 
+OFERTA DE LANZAMIENTO (código NODA10)
+• Texto: "Primeros 5 negocios: 10 % menos en la implementación + 1 mes gratis." · Código: NODA10
+• El 10 % es solo sobre la implementación (también en el combo). El primer mes de mensualidad es gratis y desde el segundo se paga la mensualidad normal. Apps a medida se cotiza aparte.
+• Condición visible: "Desde el segundo mes pagas la mensualidad normal. Vale para todos los planes con precio. Confirmamos tu cupo por WhatsApp."
+• Aparece en: barra superior (tocarla aplica el código; se puede cerrar), menú, tarjetas y precios de cada servicio, plan, cotizador, mensaje de WhatsApp y "¿Cuánto cuesta?".
+• Cupos: se bajan a mano en lib/oferta.ts (CUPOS_LIBRES) cada vez que un negocio contrata con el código. Con 0, la oferta desaparece de toda la web.
+
 PREGUNTA "¿CUÁNTO CUESTA?" (portada)
-• Desde $290 de implementación y $29 al mes, sin IVA. Cada servicio tiene tres niveles con su precio en la web, y puedes armar tu plan para ver el total. Las apps a medida se cotizan después del diagnóstico gratuito.
+• Desde $290 de implementación y $29 al mes, sin IVA. Cada servicio tiene tres niveles con su precio en la web, y puedes armar tu plan para ver el total. Las apps a medida se cotizan después del diagnóstico gratuito. Mientras haya cupos se suma: "Primeros 5 negocios: 10 % menos en la implementación + 1 mes gratis con el código NODA10; desde el segundo mes pagas la mensualidad normal."
