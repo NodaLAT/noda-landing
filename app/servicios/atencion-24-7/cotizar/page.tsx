@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataPagina } from "@/lib/seo";
-import { ofertaVigente, RUTA_COTIZADOR } from "@/lib/precios";
+import { RUTA_COTIZADOR, SLUG_ATENCION } from "@/lib/precios";
 import { SERVICIOS } from "@/lib/servicios";
-import { SLUG_ATENCION } from "@/lib/cotizador";
 import Marco from "@/components/portada/Marco";
 import Cotizador from "@/components/precios/Cotizador";
 
@@ -24,7 +23,7 @@ const SIGUE = [
 // Cotizador de Atención 24/7 (precios en lib/precios.ts, cálculo en lib/cotizador.ts).
 export default function CotizarPage() {
   return (
-    <Marco>
+    <Marco barra={false}>
       <section className="p3-pag-head p3-pag-head--corto">
         <div className="p3-wrap">
           <nav className="p3-miga" aria-label="Ruta de navegación">
@@ -40,7 +39,7 @@ export default function CotizarPage() {
 
       <section className="p3-sec p3-sec-pegada">
         <div className="p3-wrap">
-          <Cotizador vigente={ofertaVigente()} />
+          <Cotizador />
         </div>
       </section>
 

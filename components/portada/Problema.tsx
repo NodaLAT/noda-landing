@@ -1,7 +1,7 @@
 import { CIFRAS_PROBLEMA } from "@/lib/servicios";
 import Contador from "./Contador";
 
-// El problema — título, texto y 4 cifras con su fuente visible (docs/contenido-web-v3.md, sección 3).
+// El problema — título, texto y 2 cifras con su fuente visible (docs/contenido-web-v3.md, sección 3).
 export default function Problema() {
   return (
     <section className="p3-sec" id="problema">
@@ -9,7 +9,7 @@ export default function Problema() {
         <span className="p3-eyebrow">El problema</span>
         <h2 className="p3-h2">Tus clientes escriben a toda hora. Tu equipo no puede estar en todas.</h2>
         <p className="p3-p">Mensajes sin responder, citas que se olvidan, cotizaciones que tardan. Cada una es una venta que se va a la competencia.</p>
-        <ul className="p3-cifras">
+        <ul className="p3-cifras p3-cifras--dos">
           {CIFRAS_PROBLEMA.map((c) => (
             <li key={c.cifra} className="p3-cifra">
               <span className="p3-cifra-num"><Contador valor={c.cifra} /></span>

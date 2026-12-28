@@ -5,38 +5,29 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { WHATSAPP_URL } from "@/lib/site";
 import { SERVICIOS } from "@/lib/servicios";
-import { RUTA_COTIZADOR, dolares, precioDe, tieneOferta } from "@/lib/precios";
-import { SLUG_ATENCION } from "@/lib/cotizador";
-import BarraOferta from "@/components/precios/BarraOferta";
+import { PRECIOS, RUTA_COTIZADOR, SLUG_ATENCION, SLUG_WEBS, montoCorto } from "@/lib/precios";
 import { RUTA_PLAN } from "@/lib/plan";
 import { usePlan } from "@/components/plan/PlanProvider";
 import { IconoServicio } from "./Iconos";
 
-// Cabecera oscura (todas las páginas): logo blanco, menú central (Servicios · Casos · Proceso) y botón WhatsApp.
+// Cabecera oscura (todas las páginas): logo blanco, menú central (Servicios · Planes · Casos · Proceso) y botón WhatsApp.
 // "Servicios" es un enlace a /servicios; al pasar el mouse abre un panel ancho. La flecha de al lado
 // (aria-expanded) abre o cierra el panel con teclado o pantalla táctil; Esc y el clic afuera lo cierran.
 // En celular: hamburguesa -> menú a pantalla completa; "Servicios" lleva a /servicios y su flecha abre el acordeón.
 const LINKS = [
+  { label: "Planes", href: "/#planes" },
   { label: "Casos", href: "/#casos" },
   { label: "Proceso", href: "/#proceso" },
 ];
 const TITULO_PANEL = "Todo lo que tu negocio repite, lo automatizamos.";
-const ATENCION = precioDe(SLUG_ATENCION)!.implementacion;
 
-function Etiquetas({ destacado, oferta }: { destacado?: boolean; oferta: boolean }) {
-  return (
-    <>
-      {destacado && <span className="p3-menu-tag p3-menu-tag--estrella">Estrella</span>}
-      {oferta && <span className="p3-menu-tag p3-con-oferta">Oferta</span>}
-    </>
-  );
-}
+const Estrella = () => <span className="p3-menu-tag p3-menu-tag--estrella">Estrella</span>;
 
 function Flechita({ size }: { size: number }) {
   return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-export default function HeaderPortada({ vigente }: { vigente: boolean }) {
+export default function HeaderPortada() {
   const { items, abrirPanel } = usePlan();
   const enPlan = items.length;
   // Con servicios en el plan, "Arma tu plan" abre el panel; vacío, va a /plan (href de respaldo sin JS).
@@ -125,7 +116,6 @@ export default function HeaderPortada({ vigente }: { vigente: boolean }) {
 
   return (
     <header className={`p3-nav${scrolled ? " scrolled" : ""}`}>
-      {vigente && <BarraOferta />}
       <div className="p3-nav-in">
         <a href="/#" className="p3-logo" aria-label="Noda — inicio">
           <img src="/logo-noda.webp" alt="Noda" width={439} height={150} />
@@ -151,13 +141,8 @@ export default function HeaderPortada({ vigente }: { vigente: boolean }) {
                 <div className="p3-menu-intro-top">
                   <p className="p3-menu-intro-t">{TITULO_PANEL}</p>
                   <ul className="p3-menu-datos">
-                    {vigente && <li className="p3-con-oferta">Precios de lanzamiento hasta el 31 de diciembre</li>}
-                    <li>
-                      Atención 24/7 desde{" "}
-                      {vigente && ATENCION.oferta !== undefined
-                        ? <><b className="p3-con-oferta">{dolares(ATENCION.oferta)}</b><b className="p3-sin-oferta">{dolares(ATENCION.normal)}</b></>
-                        : <b>{dolares(ATENCION.normal)}</b>}
-                    </li>
+                    <li>Bot de WhatsApp desde <b>{montoCorto(PRECIOS[SLUG_ATENCION].basico)}</b></li>
+                    <li>Página web desde <b>{montoCorto(PRECIOS[SLUG_WEBS].basico)}</b></li>
                   </ul>
                 </div>
                 <div className="p3-menu-acc">
@@ -172,7 +157,7 @@ export default function HeaderPortada({ vigente }: { vigente: boolean }) {
                     <Link href={`/servicios/${s.slug}`} className="p3-menu-item" onClick={cerrarTodo}>
                       <span className="p3-menu-ico"><IconoServicio icono={s.icono} size={20} /></span>
                       <span className="p3-menu-txt">
-                        <span className="p3-menu-nombre">{s.nombre}<Etiquetas destacado={s.destacado} oferta={vigente && tieneOferta(s.slug)} /></span>
+                        <span className="p3-menu-nombre">{s.nombre}{s.destacado && <Estrella />}</span>
                         <span className="p3-menu-linea">{s.linea}</span>
                       </span>
                     </Link>
@@ -216,7 +201,7 @@ export default function HeaderPortada({ vigente }: { vigente: boolean }) {
                 <Link href={`/servicios/${s.slug}`} className="p3-movil-item" onClick={cerrarTodo}>
                   <span className="p3-menu-ico"><IconoServicio icono={s.icono} size={18} /></span>
                   <span>{s.corto}</span>
-                  <Etiquetas destacado={s.destacado} oferta={vigente && tieneOferta(s.slug)} />
+                  {s.destacado && <Estrella />}
                 </Link>
               </li>
             ))}

@@ -1,78 +1,46 @@
 "use client";
 
-import {
-  MESES_OFERTA, NOTA_PAGO_UNICO, NOTA_REFERENCIAL, TEXTO_DESDE_MES, VIGENCIA, dolares,
-} from "@/lib/precios";
+import { NOTA_PRECIOS, dolares, infoNivel, montoCorto } from "@/lib/precios";
 import type { ResultadoPlan } from "@/lib/plan";
-import { Tachado } from "@/components/precios/Precio";
+import Numero from "@/components/precios/Numero";
 
-// Resumen de precios del plan. Lo comparten /plan (components/plan/Plan.tsx) y el panel lateral
-// (components/plan/PanelPlan.tsx) para que muestren exactamente los mismos totales y notas.
-//  - DetalleLineas: desglose por servicio (módulos, mensualidad, hosting). Solo /plan.
-//  - Totales (por defecto): implementación con tachado y ahorro, mensualidad y notas (hosting aparte). Ambos.
+// Resumen de precios del plan. Lo comparten la portada (PlanVivo), /plan, el panel lateral y el
+// cotizador, para que muestren exactamente los mismos totales y notas.
 
-// Desglose por servicio (lo que suma cada uno). Solo en /plan.
+// Desglose por servicio (nivel y precio de cada uno) y lo que baja el combo.
 export function DetalleLineas({ r }: { r: ResultadoPlan }) {
   return (
     <ul className="p3-plan-detalle-lista">
       {r.lineas.map((l) => (
-        <li key={l.slug} className="p3-plan-detalle-item">
-          <div className="p3-plan-detalle-fila">
-            <span>{l.nombre}</span>
-            <b>{l.aCotizar ? "A cotizar" : dolares(l.implBase!)}</b>
-          </div>
-          {l.combo !== null && <span className="p3-plan-detalle-sub p3-con-oferta">{l.combo} % por combinar</span>}
-          {l.modulos.map((m) => (
-            <span key={m.nombre} className="p3-plan-detalle-sub">+ {m.nombre}: {m.precio === null ? "se cotiza aparte" : dolares(m.precio)}</span>
-          ))}
-          {l.tramoNombre && <span className="p3-plan-detalle-sub">Mensualidad: {l.tramoNombre}</span>}
-          {!l.tramoNombre && l.mensual !== null && <span className="p3-plan-detalle-sub">Mensualidad: {dolares(l.mensual)}/mes</span>}
-          {l.hosting !== null && <span className="p3-plan-detalle-sub">Hosting: desde {dolares(l.hosting)}/mes</span>}
+        <li key={l.slug} className="p3-plan-detalle-fila">
+          <span>{l.nombre}{l.monto && <small className="p3-plan-detalle-sub"> {infoNivel(l.nivel).nombre}</small>}</span>
+          <b>{l.monto ? montoCorto(l.monto) : "A cotizar"}</b>
         </li>
       ))}
     </ul>
   );
 }
 
-// Mensualidad del total, con el precio normal tachado y la nota de los primeros meses.
-function TotalMensual({ r }: { r: ResultadoPlan }) {
-  if (r.mensual <= 0) return <span className="p3-monto">{r.mensualACotizar ? "A cotizar" : "—"}</span>;
-  return (
-    <>
-      {r.mesesOferta && r.mensualNormal > r.mensual && <><Tachado valor={r.mensualNormal} />{" "}</>}
-      <span className="p3-monto p3-cot-grande">{dolares(r.mensual)}/mes</span>
-      {r.mesesOferta && (
-        <span className="p3-cot-mes-desde"><span aria-hidden="true">· </span>Primeros {MESES_OFERTA} meses; {TEXTO_DESDE_MES.toLowerCase()}, {dolares(r.mensualNormal)}/mes</span>
-      )}
-    </>
-  );
-}
-
-export default function Totales({ r, conOferta }: { r: ResultadoPlan; conOferta: boolean }) {
+export default function Totales({ r }: { r: ResultadoPlan }) {
   return (
     <>
       <dl className="p3-cot-totales">
         <div>
-          <dt>Implementación</dt>
-          <dd>
-            {conOferta && r.ahorro > 0 && <><Tachado valor={r.implNormal} />{" "}</>}
-            <span className="p3-monto p3-cot-grande">{dolares(r.impl)}</span>
-          </dd>
+          <dt>Implementación <small>(pago único)</small></dt>
+          <dd><span className="p3-monto p3-cot-grande">{r.soloACotizar ? "A cotizar" : <Numero valor={r.impl} />}</span></dd>
         </div>
         <div>
           <dt>Mensualidad</dt>
-          <dd><TotalMensual r={r} /></dd>
+          <dd><span className="p3-monto p3-cot-grande">{r.soloACotizar ? "A cotizar" : <><Numero valor={r.mensual} />/mes</>}</span></dd>
         </div>
       </dl>
-      {conOferta && r.ahorro > 0 && <p className="p3-cot-ahorro">Ahorras {dolares(r.ahorro)} en la implementación</p>}
-
-      <ul className="p3-precio-notas">
-        <li>Todo + IVA.</li>
-        <li>{NOTA_PAGO_UNICO}</li>
-        <li>{NOTA_REFERENCIAL}</li>
-        {r.hosting !== null && <li>El hosting de la web ({dolares(r.hosting)}/mes) se confirma en el diagnóstico.</li>}
-        {conOferta && <li>{VIGENCIA}</li>}
-      </ul>
+      {r.combo && (
+        <p className="p3-cot-ahorro">
+          Combo web + Atención 24/7: ahorras {dolares(r.combo.ahorro.impl)} en la implementación y {dolares(r.combo.ahorro.mensual)} cada mes.
+        </p>
+      )}
+      {r.hayACotizar && !r.soloACotizar && <p className="p3-cot-integra">Apps a medida se cotiza aparte.</p>}
+      <p className="p3-precio-notas">{NOTA_PRECIOS}</p>
     </>
   );
 }

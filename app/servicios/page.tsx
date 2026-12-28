@@ -7,6 +7,7 @@ import { WHATSAPP_URL, whatsappLink } from "@/lib/site";
 import Marco from "@/components/portada/Marco";
 import Cierre from "@/components/portada/Cierre";
 import TarjetaServicio from "@/components/servicios/TarjetaServicio";
+import RedNodos from "@/components/portada/RedNodos";
 import RedPlexus from "@/components/servicios/RedPlexus";
 import Bento from "@/components/servicios/Bento";
 
@@ -51,6 +52,8 @@ export default function ServiciosPage() {
         </div>
       </section>
       </div>
+
+      <RedNodos />
 
       <Cierre
         palabra=""

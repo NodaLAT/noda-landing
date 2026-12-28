@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICIOS, mensajeInteres, AVISO_SALUD, type Servicio } from "@/lib/servicios";
-import { RUTA_COTIZADOR, precioDe } from "@/lib/precios";
+import { RUTA_COTIZADOR, SLUG_ATENCION, precioDe } from "@/lib/precios";
 import { BloquePrecio, LineaPrecio } from "@/components/precios/Precio";
 import { whatsappLink } from "@/lib/site";
 import { metadataPagina } from "@/lib/seo";
@@ -40,7 +40,7 @@ export default async function ServicioPage({ params }: Props) {
   const whatsapp = whatsappLink(mensajeInteres(s));
   const relacionados = s.relacionados.map((r) => SERVICIOS.find((x) => x.slug === r)).filter((x): x is Servicio => !!x);
   const precio = precioDe(s.slug);
-  const esAtencion = s.slug === "atencion-y-ventas-whatsapp";
+  const esAtencion = s.slug === SLUG_ATENCION;
 
   // Todos los servicios definen "comoFunciona" (plantilla v3). Atención suma su demo interactiva.
   if (s.comoFunciona) {
@@ -61,7 +61,7 @@ export default async function ServicioPage({ params }: Props) {
                 {precio
                   ? <a href="#precio" className="p3-btn p3-btn-acento p3-shine">Ver precio</a>
                   : <a href={whatsapp} className="p3-btn p3-btn-acento p3-shine">Cotiza por WhatsApp</a>}
-                {precio?.modulos
+                {esAtencion
                   ? <Link href={RUTA_COTIZADOR} className="p3-btn p3-btn-outline">Cotiza el tuyo</Link>
                   : <a href="#como-funciona" className="p3-btn p3-btn-outline">Ver cómo funciona</a>}
                 <BotonPlan slug={s.slug} />
@@ -134,7 +134,7 @@ export default async function ServicioPage({ params }: Props) {
           <div className="p3-wrap p3-dos">
             <div className="p3-caja">
               <h2 className="p3-caja-t">Qué incluye</h2>
-              <QueIncluye items={s.incluye} iconos={esAtencion ? ICONOS_INCLUYE_ATENCION : undefined} />
+              <QueIncluye items={s.incluye} iconos={esAtencion ? ICONOS_INCLUYE_ATENCION : undefined} desdeEstandar={s.desdeEstandar} />
             </div>
             <div className="p3-caja">
               <h2 className="p3-caja-t">Ideal para</h2>

@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { dolares, ofertaVigente } from "@/lib/precios";
-import { whatsappLink } from "@/lib/site";
-import { calcularPlan, mensajePlan, nuevoCodigo, RUTA_PLAN } from "@/lib/plan";
+import { infoNivel, montoCorto } from "@/lib/precios";
+import { calcularPlan, RUTA_PLAN } from "@/lib/plan";
 import Totales from "./Totales";
 import { usePlan } from "./PlanProvider";
 
@@ -14,14 +13,12 @@ import { usePlan } from "./PlanProvider";
 // que /plan y el envío por WhatsApp (mismo mensaje y código). Se cierra con la X, el fondo y Escape;
 // mientras está abierto el fondo no se desplaza y el foco queda atrapado dentro.
 export default function PanelPlan() {
-  const { items, quitar, panelAbierto, cerrarPanel } = usePlan();
+  const { items, quitar, enviar, panelAbierto, cerrarPanel } = usePlan();
   const [montado, setMontado] = useState(false);
-  const [conOferta, setConOferta] = useState(false);
   const cajaRef = useRef<HTMLDivElement>(null);
   const cerrarRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { setMontado(true); }, []);
-  useEffect(() => { if (panelAbierto) setConOferta(ofertaVigente()); }, [panelAbierto]);
 
   // Si el plan queda vacío con el panel abierto, lo cerramos.
   useEffect(() => { if (panelAbierto && items.length === 0) cerrarPanel(); }, [items.length, panelAbierto, cerrarPanel]);
@@ -47,11 +44,7 @@ export default function PanelPlan() {
 
   if (!montado || !panelAbierto) return null;
 
-  const r = calcularPlan(items, conOferta);
-  const enviar = () => {
-    if (items.length === 0) return;
-    window.open(whatsappLink(mensajePlan(items, conOferta, nuevoCodigo())), "_blank", "noopener");
-  };
+  const r = calcularPlan(items);
 
   return createPortal(
     <div className="p3-panel-plan">
@@ -62,19 +55,20 @@ export default function PanelPlan() {
           <button type="button" ref={cerrarRef} className="p3-panel-x" aria-label="Cerrar el plan" onClick={cerrarPanel}>✕</button>
         </div>
         <div className="p3-panel-cuerpo">
-          {conOferta && <span className="p3-precio-etq">Precio de lanzamiento</span>}
           <ul className="p3-panel-items">
             {r.lineas.map((l) => (
               <li key={l.slug} className="p3-panel-item">
-                <span className="p3-panel-item-n">{l.nombre}</span>
-                <span className="p3-panel-item-p">{l.aCotizar ? "A cotizar" : dolares(l.implBase!)}</span>
+                <span className="p3-panel-item-n">
+                  {l.nombre}
+                  <small>{l.monto ? `${infoNivel(l.nivel).nombre} · ${montoCorto(l.monto)}` : "A cotizar"}</small>
+                </span>
                 <button type="button" className="p3-panel-quitar" onClick={() => quitar(l.slug)}>
                   <span className="p3-sr">Quitar {l.nombre} del plan</span><span aria-hidden="true">Quitar</span>
                 </button>
               </li>
             ))}
           </ul>
-          <Totales r={r} conOferta={conOferta} />
+          <Totales r={r} />
           <button type="button" className="p3-btn p3-btn-acento p3-shine p3-cot-boton" onClick={enviar}>Enviar mi plan por WhatsApp</button>
           <Link href={RUTA_PLAN} className="p3-panel-editar" onClick={cerrarPanel}>Editar mi plan</Link>
         </div>

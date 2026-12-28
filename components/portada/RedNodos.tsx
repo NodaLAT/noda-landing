@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { whatsappLink } from "@/lib/site";
-import { EXTRA_A_MEDIDA } from "@/lib/servicios";
 import { precioDe } from "@/lib/precios";
 import { LineaPrecio } from "@/components/precios/Precio";
 import { NODOS } from "./datos";
@@ -23,7 +22,7 @@ const posicion = (i: number) => {
   return { "--x": `${50 + 42 * Math.cos(a)}%`, "--y": `${50 + 40 * Math.sin(a)}%` } as React.CSSProperties;
 };
 
-export default function RedNodos({ vigente }: { vigente: boolean }) {
+export default function RedNodos() {
   const ref = useRef<HTMLCanvasElement>(null);
   const [activo, setActivo] = useState(0);                 // servicio del panel
   const [encendidos, setEncendidos] = useState<number[]>([0]);
@@ -130,9 +129,9 @@ export default function RedNodos({ vigente }: { vigente: boolean }) {
   return (
     <section className="p3-sec" id="nodos">
       <div className="p3-wrap">
-        <span className="p3-eyebrow">Servicios</span>
-        <h2 className="p3-h2">Si tu negocio lo repite, lo automatizamos.</h2>
-        <p className="p3-p">Diagnosticamos qué te consume más tiempo y diseñamos la solución. Cada uno funcionando de verdad.</p>
+        <span className="p3-eyebrow">Se combinan</span>
+        <h2 className="p3-h2">Funcionan solos y mejor juntos.</h2>
+        <p className="p3-p">Toca un servicio para ver qué hace y desde cuánto cuesta.</p>
 
         <div className="p3-red">
           <canvas ref={ref} className="p3-red-canvas" aria-hidden="true" />
@@ -163,17 +162,11 @@ export default function RedNodos({ vigente }: { vigente: boolean }) {
           <span className="p3-nodo-n">Servicio{n.destacado && <span className="p3-estrella">Servicio estrella</span>}</span>
           <h3 className="p3-nodo-nombre">{n.nombre}</h3>
           <p className="p3-nodo-desc">{n.desc}</p>
-          <p className="p3-nodo-precio"><LineaPrecio slug={n.slug} vigente={vigente} /></p>
+          <p className="p3-nodo-precio"><LineaPrecio slug={n.slug} /></p>
           <div className="p3-nodo-acc">
             <a href={whatsappLink(`Hola Noda, me interesa ${n.nombre}`)} className="p3-btn p3-btn-acento p3-btn-sm">{precioDe(n.slug) ? "Cotiza por WhatsApp" : "Cotiza a medida"}</a>
             <Link href={`/servicios/${n.slug}`} className="p3-nodo-link">Ver servicio →</Link>
           </div>
-        </div>
-
-        {/* Extra: ¿Tu proceso no está aquí? */}
-        <div className="p3-tarjeta-extra p3-red-extra">
-          <p className="p3-tarjeta-extra-t">{EXTRA_A_MEDIDA.titulo}</p>
-          <a href={whatsappLink(EXTRA_A_MEDIDA.mensaje)} className="p3-btn p3-btn-outline">{EXTRA_A_MEDIDA.boton}</a>
         </div>
       </div>
     </section>

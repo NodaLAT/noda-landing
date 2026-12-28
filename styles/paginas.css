@@ -183,8 +183,8 @@ ol.p3-pasos{ list-style:none; padding:0; margin-top:8px; }
 .p3-red-extra{ max-width:640px; margin:16px auto 0; }
 
 /* =====================================================================
-   PRECIOS (lib/precios.ts). Normal tachado en gris, oferta en crema, Poppins 600.
-   Con <html data-oferta="fin"> se ocultan las versiones de oferta y se muestran las normales.
+   PRECIOS (lib/precios.ts). Montos en crema, Poppins 600.
+   Con <html data-oferta="fin"> se oculta lo que depende de una oferta con fecha (.p3-con-oferta).
    ===================================================================== */
 .p3-sin-oferta{ display:none; }
 [data-oferta="fin"] .p3-con-oferta{ display:none !important; }
@@ -196,42 +196,23 @@ ol.p3-pasos{ list-style:none; padding:0; margin-top:8px; }
 .p3-pf{ display:inline-grid; grid-template-columns:auto minmax(0,auto); column-gap:14px; row-gap:6px; align-items:baseline; }
 .p3-pf-etq{ font-weight:400; font-size:12.5px; line-height:1.35; color:var(--texto-2); white-space:nowrap; }
 .p3-pf-val{ font-weight:600; font-size:15px; line-height:1.35; color:var(--texto); }
-.p3-pf-val .p3-meses{ white-space:nowrap; }
 .p3-pf-iva{ grid-column:1 / -1; font-weight:400; font-size:12px; line-height:1.3; color:var(--texto-3); }
-/* lugares angostos (tarjetas de 1 columna): la etiqueta puede partirse y "primeros 3 meses" baja a su propia línea */
+/* lugares angostos (tarjetas de 1 columna): la etiqueta puede partirse */
 .p3-bc-pie, .p3-precio-cab, .p3-nodo-precio{ container-type:inline-size; }
 @container (max-width:330px){
   .p3-pf{ display:grid; grid-template-columns:minmax(0,1fr) max-content; column-gap:10px; }
   .p3-pf-etq{ white-space:normal; font-size:12px; }
   .p3-pf-val{ white-space:nowrap; }
-  .p3-pf-val .p3-meses{ display:block; font-size:12px; font-weight:400; }
 }
-.p3-pf--grande{ column-gap:20px; row-gap:10px; }
-.p3-pf--grande .p3-pf-etq{ font-size:14px; }
-.p3-pf--grande .p3-pf-val{ font-family:var(--display); font-size:clamp(22px,2.8vw,30px); line-height:1.2; letter-spacing:-.02em; }
-.p3-pf--grande .p3-meses{ font-family:var(--body); font-size:14px; letter-spacing:0; }
-.p3-pf--grande .p3-pf-iva{ font-size:13px; margin-top:2px; }
-.p3-tachado{ font-weight:600; color:var(--texto-3); text-decoration:line-through; text-decoration-thickness:1.5px; }
 .p3-monto{ font-weight:600; color:var(--destacado); }
 .p3-precio-medida{ font-weight:600; font-size:14px; color:var(--texto-2); }
 .p3-precio-cab{ margin:22px 0 0; }
 .p3-nodo-precio{ margin:-6px 0 18px; }
 
 /* bloque de precio en la página de servicio */
-.p3-precio-bloque{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(24px,4vw,48px); align-items:start;
-  background:var(--superficie); border:1px solid var(--borde); border-radius:20px; padding:clamp(24px,3.5vw,40px); }
-.p3-precio-principal .p3-eyebrow{ display:flex; }
-.p3-precio-principal .p3-precio-etq{ margin-bottom:12px; }
-.p3-precio-grande{ margin:0; }
 .p3-precio-incluye{ font-weight:400; font-size:15px; line-height:1.55; color:var(--texto-2); margin:14px 0 0; max-width:52ch; }
 .p3-precio-notas{ list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:4px;
   font-weight:400; font-size:13.5px; line-height:1.45; color:var(--texto-3); }
-.p3-precio-detalle .p3-caja-t{ margin-top:22px; }
-.p3-precio-detalle .p3-caja-t:first-child{ margin-top:0; }
-.p3-precio-tabla{ list-style:none; margin:0; padding:0; }
-.p3-precio-tabla li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:10px 0;
-  border-bottom:1px solid var(--borde); font-weight:400; font-size:14.5px; color:var(--texto-2); }
-.p3-precio-tabla b{ font-weight:600; color:var(--texto); white-space:nowrap; text-align:right; }
 
 /* tarjeta de /servicios: todo el bloque lleva al servicio; "Cotiza el tuyo" queda encima */
 article.p3-tarjeta{ position:relative; }
@@ -255,7 +236,6 @@ article.p3-tarjeta:has(.p3-tarjeta-enlace:focus-visible){ outline:2px solid var(
 [data-barra="cerrada"] .p3-barra, [data-oferta="fin"] .p3-barra{ display:none; }
 
 @media(max-width:980px){
-  .p3-precio-bloque{ grid-template-columns:1fr; }
 }
 .p3-barra-corto{ display:none; }
 /* celular: una sola línea con el texto corto */
@@ -429,12 +409,6 @@ article.p3-tarjeta:has(.p3-tarjeta-enlace:focus-visible){ outline:2px solid var(
   .p3-menu-flecha svg, .p3-movil-flecha svg, .p3-menu-item{ transition:none; }
 }
 
-/* mensualidad de oferta: solo los primeros 3 meses (lib/precios.ts, MESES_OFERTA) */
-.p3-meses{ font-weight:400; font-size:.88em; color:var(--texto-2); }
-.p3-meses--bloque, .p3-precio-tabla .p3-meses{ display:block; white-space:normal; font-size:12.5px; line-height:1.35; margin-top:2px; }
-.p3-cot-mes-etq{ font-weight:400; font-size:13.5px; color:var(--texto-2); }
-.p3-cot-mes-desde{ display:block; margin-top:4px; font-weight:400; font-size:13.5px; color:var(--texto-2); }
-.p3-cot-totales > div:has(.p3-cot-mes-desde){ flex-wrap:wrap; }
 
 /* =====================================================================
    /servicios: red de nodos ("plexus", components/servicios/RedPlexus.tsx)
@@ -499,8 +473,6 @@ article.p3-tarjeta:has(.p3-tarjeta-enlace:focus-visible){ outline:2px solid var(
   box-shadow:0 0 0 5px color-mix(in srgb, var(--acento) 10%, transparent), 0 0 26px color-mix(in srgb, var(--acento) 55%, transparent); }
 .p3-bc-etqs{ display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
 .p3-bc-num{ font-weight:600; font-size:13px; letter-spacing:.06em; color:var(--texto-3); }
-.p3-bc-oferta{ display:inline-block; font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--destacado);
-  border:1px solid color-mix(in srgb, var(--destacado) 55%, transparent); border-radius:999px; padding:3px 9px; }
 .p3-bc-cuerpo{ flex:1; display:flex; flex-direction:column; gap:18px; min-height:0; }
 .p3-bc-txt{ flex:1; display:flex; flex-direction:column; gap:10px; min-width:0; }
 .p3-bc-t{ font-family:var(--display); font-weight:600; font-size:18px; line-height:1.25; letter-spacing:-.01em; margin:0; color:var(--texto); }
@@ -962,11 +934,9 @@ article.p3-tarjeta:has(.p3-tarjeta-enlace:focus-visible){ outline:2px solid var(
 .p3-plan-vacio{ margin:0; font-weight:400; font-size:14.5px; line-height:1.5; color:var(--texto-2); }
 .p3-plan-detalle-lista{ list-style:none; margin:0; padding:0 0 4px; display:flex; flex-direction:column; gap:12px;
   border-bottom:1px solid var(--borde); }
-.p3-plan-detalle-item{ display:flex; flex-direction:column; gap:2px; }
 .p3-plan-detalle-fila{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:14.5px; color:var(--texto); }
 .p3-plan-detalle-fila b{ font-weight:600; color:var(--destacado); white-space:nowrap; }
 .p3-plan-detalle-sub{ font-weight:400; font-size:12.5px; line-height:1.4; color:var(--texto-3); }
-.p3-plan-detalle-sub.p3-con-oferta{ color:var(--acento-claro); }
 .p3-plan-resumen .p3-cot-totales{ margin-top:2px; }
 .p3-plan-vaciar{ width:100%; }
 

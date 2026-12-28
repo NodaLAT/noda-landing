@@ -1,4 +1,4 @@
-// Por qué Noda — 3 puntos en tarjetas con ícono teal (docs/contenido-web-v3.md, sección 7).
+// Por qué Noda — 3 puntos en tarjetas con ícono teal (docs/contenido-web-v3.md). Va dentro de "Cómo trabajamos".
 const trazo = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const PUNTOS: { titulo: string; texto: string; icono: React.ReactNode }[] = [
   { titulo: "Sin enredos técnicos", texto: "Tú no tienes que entender nada de tecnología. Nosotros lo construimos, lo conectamos y lo dejamos andando.",
@@ -11,20 +11,17 @@ const PUNTOS: { titulo: string; texto: string; icono: React.ReactNode }[] = [
 
 export default function PorQue() {
   return (
-    <section className="p3-sec" id="por-que">
-      <div className="p3-wrap">
-        <span className="p3-eyebrow">Por qué Noda</span>
-        <h2 className="p3-h2">No somos otra agencia. Somos tu equipo de automatización.</h2>
-        <ul className="p3-porque">
+    <>
+      <h3 className="p3-porque-h" id="por-que">No somos otra agencia. Somos tu equipo de automatización.</h3>
+      <ul className="p3-porque">
           {PUNTOS.map((p) => (
             <li key={p.titulo} className="p3-porque-card">
               <span className="p3-porque-ico"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{p.icono}</svg></span>
-              <h3 className="p3-porque-t">{p.titulo}</h3>
+              <h4 className="p3-porque-t">{p.titulo}</h4>
               <p className="p3-porque-d">{p.texto}</p>
             </li>
           ))}
-        </ul>
-      </div>
-    </section>
+      </ul>
+    </>
   );
 }

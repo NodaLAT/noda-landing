@@ -1,4 +1,6 @@
-// 3.4 Cómo trabajamos — 4 pasos con número grande.
+import PorQue from "./PorQue";
+
+// 3.4 Cómo trabajamos — 4 pasos con número grande y, debajo, los 3 motivos de "Por qué Noda".
 const PASOS = [
   { n: "01", t: "Nos escribes", d: "Por WhatsApp. Entendemos qué tipo de negocio tienes y qué quieres simplificar.", chip: "Respuesta hoy" },
   { n: "02", t: "Diagnóstico", d: "Una reunión para encontrar el proceso que más tiempo te consume.", chip: "30 min · Sin costo" },
@@ -22,6 +24,7 @@ export default function Proceso() {
             </div>
           ))}
         </div>
+        <PorQue />
       </div>
     </section>
   );

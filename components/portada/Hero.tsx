@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { WHATSAPP_URL } from "@/lib/site";
-import { RUTA_PLAN } from "@/lib/plan";
+import { PRECIOS, SLUG_ATENCION, SLUG_WEBS, montoCorto } from "@/lib/precios";
 import IsotipoCanvas from "./IsotipoCanvas";
 
 const ico = {
@@ -22,13 +21,17 @@ export default function Hero() {
           <span className="p3-mask"><span className="p3-mask-in p3-anim" style={{ "--d": ".35s" } as React.CSSProperties}>Automatizamos tu negocio</span></span>
           <span className="p3-mask"><span className="p3-mask-in p3-anim" style={{ "--d": ".5s" } as React.CSSProperties}>para que <em className="p3-acento">vendas más.</em></span></span>
         </h1>
+        <ul className="p3-hero-precio p3-anim" style={{ "--d": ".6s" } as React.CSSProperties}>
+          <li>Bot de WhatsApp desde <b>{montoCorto(PRECIOS[SLUG_ATENCION].basico)}</b></li>
+          <li>Página web desde <b>{montoCorto(PRECIOS[SLUG_WEBS].basico)}</b></li>
+        </ul>
         <div className="p3-hero-pie">
           <p className="p3-hero-sub p3-anim" style={{ "--d": ".65s" } as React.CSSProperties}>
             Respondemos, agendamos y cotizamos por ti en WhatsApp, las 24 horas, con IA.
           </p>
           <div className="p3-hero-acc p3-anim" style={{ "--d": ".8s" } as React.CSSProperties}>
-            <Link href={RUTA_PLAN} className="p3-btn p3-btn-acento p3-shine">Arma tu plan</Link>
-            <a href={WHATSAPP_URL} className="p3-btn p3-btn-outline">Cotiza por WhatsApp</a>
+            <a href={WHATSAPP_URL} className="p3-btn p3-btn-acento p3-shine">Cotiza por WhatsApp</a>
+            <a href="#planes" className="p3-btn p3-btn-outline">Ver planes</a>
           </div>
         </div>
       </div>

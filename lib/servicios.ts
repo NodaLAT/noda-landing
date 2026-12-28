@@ -51,6 +51,7 @@ export type Servicio = {
   problema: string;
   pasos: [string, string, string];   // "Cómo funciona" (texto corto, plantilla antigua)
   incluye: string[];
+  desdeEstandar?: string[];  // puntos de "incluye" que empiezan en el nivel Estándar (necesitan conectarse a algo)
   idealPara: string;
   dato?: Dato;              // sin dato, la sección no se muestra
   demo: DemoChat | DemoConversacion | DemoWeb | DemoPanel;
@@ -69,8 +70,6 @@ export { AVISO_SALUD } from "./conversaciones";
 // Cifras de "El problema" en la portada (con su fuente visible).
 export const CIFRAS_PROBLEMA: Dato[] = [
   { cifra: "7x", texto: "más probabilidad de concretar una oportunidad de venta si respondes en la primera hora.", fuente: "Harvard Business Review" },
-  { cifra: "40 %+", texto: "de los trabajadores dedica al menos un cuarto de su semana a tareas repetitivas.", fuente: "Smartsheet" },
-  { cifra: "6 h", texto: "por semana estima recuperar un trabajador si automatiza esas tareas.", fuente: "Smartsheet" },
   { cifra: "12,6 M", texto: "de personas usan WhatsApp cada semana en Ecuador. Tus clientes ya están ahí.", fuente: "Sensor Tower, 2025" },
 ];
 
@@ -139,19 +138,20 @@ export const SERVICIOS: Servicio[] = [
       "Ve los horarios libres y elige.",
       "Recibe la confirmación y un recordatorio antes de la cita.",
     ],
-    incluye: ["agenda conectada a tu calendario", "confirmación automática", "recordatorios", "cambios y cancelaciones"],
+    incluye: ["confirmación automática", "recordatorios", "cambios y cancelaciones", "agenda conectada a tu calendario"],
+    desdeEstandar: ["agenda conectada a tu calendario"],
     idealPara: "clínicas, odontólogos, veterinarias, peluquerías y talleres.",
     dato: { cifra: "−25 %", texto: "los recordatorios reducen las inasistencias alrededor de un 25 %.", fuente: "BMJ Open, metaanálisis 2016" },
     demo: { tipo: "conversacion", ...CONVERSACIONES.agenda },
     faq: [
-      { pregunta: "¿Funciona con mi calendario actual?", respuesta: "En el diagnóstico revisamos cuál usas y cómo conectarlo." },
+      { pregunta: "¿Funciona con mi calendario actual?", respuesta: "Sí, desde el nivel Estándar. En el diagnóstico revisamos cuál usas y cómo conectarlo." },
       { pregunta: "¿El cliente puede cambiar su cita?", respuesta: "Sí, desde el mismo chat." },
     ],
     relacionados: ["atencion-y-ventas-whatsapp", "crm-y-seguimiento-de-leads", "reportes-y-dashboards"],
     comoFunciona: [
       { titulo: "Tu cliente pide una cita por WhatsApp.", detalle: "Escribe a cualquier hora, como lo haría con tu recepción." },
       { titulo: "Ve solo tus horarios libres.", detalle: "El asistente le muestra las horas que de verdad tienes disponibles." },
-      { titulo: "Elige y queda agendado.", detalle: "La cita aparece en tu calendario al instante, sin cruces." },
+      { titulo: "Elige y queda agendado.", detalle: "La cita queda registrada al instante, sin cruces. Desde el nivel Estándar aparece también en tu calendario." },
       { titulo: "Le llega su recordatorio.", detalle: "Antes de la cita recibe un mensaje para confirmar, cambiar o cancelar." },
     ],
     antesConNoda: [
@@ -434,7 +434,8 @@ export const SERVICIOS: Servicio[] = [
       "La conectamos con WhatsApp y tus formularios.",
       "Si quieres, sumamos un asistente con IA.",
     ],
-    incluye: ["diseño a medida", "rápida en celular", "formularios conectados", "asistente con IA opcional"],
+    incluye: ["diseño a medida", "rápida en celular", "asistente con IA opcional", "formularios conectados"],
+    desdeEstandar: ["formularios conectados"],
     idealPara: "negocios que quieren captar clientes desde internet.",
     dato: { cifra: "12,6 M", texto: "de personas usan WhatsApp cada semana en Ecuador.", fuente: "Sensor Tower, 2025" },
     demo: {

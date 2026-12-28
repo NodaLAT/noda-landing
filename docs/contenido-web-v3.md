@@ -1,5 +1,5 @@
 CONTENIDO — WEB NODA v3
-Versión: 28 oct 2026 (revisada)
+Versión: 28 dic 2026 (Fase 2: precios en 3 niveles y plan en vivo)
 
 ══════════════════════════════════════════════
 DATOS GENERALES
@@ -14,19 +14,19 @@ DATOS GENERALES
 TEXTOS OBLIGATORIOS
 • Toda conversación de ejemplo lleva la etiqueta "Demo".
 • Toda demo de salud lleva: "Esta explicación es orientativa y no reemplaza la consulta con tu médico."
-• Atención 24/7, Agendamiento, Cotizaciones y Webs con IA muestran su precio (ver PRECIOS). Interpretación, CRM, Reportes y Apps llevan "Cotiza a medida".
+• Todos los servicios muestran su precio en 3 niveles (ver PRECIOS). Solo Apps a medida lleva "Cotiza a medida".
 • Las cifras van siempre con su fuente visible.
 • VyR San Rafael NO usa agendamiento, recordatorios ni reportes: nunca mencionarlos junto a VyR.
 
 ══════════════════════════════════════════════
 MAPA DEL SITIO
 ══════════════════════════════════════════════
-• Inicio · Servicios · 8 páginas de servicio · Privacidad · Términos · 404
+• Inicio · Servicios · 8 páginas de servicio · Cotizador de Atención 24/7 · Arma tu plan · Privacidad · Términos · 404
 
 ══════════════════════════════════════════════
 MENÚ Y PIE DE PÁGINA (en todas las páginas)
 ══════════════════════════════════════════════
-MENÚ: Servicios · Casos · Proceso · botón "Cotiza por WhatsApp"
+MENÚ: Servicios · Planes · Casos · Proceso · "Arma tu plan" · botón "Cotiza por WhatsApp"
 
 PIE DE PÁGINA:
 • "Automatizamos tu negocio para que vendas más."
@@ -42,24 +42,36 @@ PÁGINA DE INICIO
 1. PORTADA
 • Título: "Automatizamos tu negocio para que vendas más."
 • Subtítulo: "Respondemos, agendamos y cotizamos por ti en WhatsApp, las 24 horas, con IA."
-• Botones: "Cotiza por WhatsApp" · "Ver servicios"
+• Precio: "Bot de WhatsApp desde $390 + $59/mes" · "Página web desde $450 + $29/mes"
+• Botones: "Cotiza por WhatsApp" · "Ver planes"
+• Barra fija en celular (todas las páginas): precio "desde" o total del plan, y botón "WhatsApp".
 
-2. CINTA
-"Atiende 24/7 · Agenda sola · Cotiza en segundos · Interpreta con IA"
-
-3. EL PROBLEMA
+2. EL PROBLEMA
 • Título: "Tus clientes escriben a toda hora. Tu equipo no puede estar en todas."
 • Texto: "Mensajes sin responder, citas que se olvidan, cotizaciones que tardan. Cada una es una venta que se va a la competencia."
 • Cifras:
   – 7x · más probabilidad de concretar una oportunidad de venta si respondes en la primera hora. · Fuente: Harvard Business Review
-  – 40 %+ · de los trabajadores dedica al menos un cuarto de su semana a tareas repetitivas. · Fuente: Smartsheet
-  – 6 h · por semana estima recuperar un trabajador si automatiza esas tareas. · Fuente: Smartsheet
   – 12,6 M · de personas usan WhatsApp cada semana en Ecuador. Tus clientes ya están ahí. · Fuente: Sensor Tower, 2025
 
-4. SERVICIOS
-• Etiqueta: "Servicios"
-• Título: "Si tu negocio lo repite, lo automatizamos."
-• Texto: "Diagnosticamos qué te consume más tiempo y diseñamos la solución. Cada uno funcionando de verdad."
+3. PLANES (plan en vivo)
+• Etiqueta: "Planes"
+• Título: "Arma tu plan y míralo funcionar."
+• Texto: "Desde $290 de implementación y $29 al mes. Toca lo que necesitas: la pantalla te muestra cómo trabajaría y el precio se suma solo."
+• Principales: Bot de WhatsApp 24/7 · Webs con IA. "Súmale a tu plan": Agendamiento, Cotizaciones, Interpretación con IA, CRM, Reportes y Apps a medida.
+• Cada servicio muestra su propia pantalla con etiqueta "Demo" (chat, web, calendario, proforma, documento con nota médica, tablero, panel).
+• "Juntos" (al combinar):
+  – Atención + web: tu web trae la visita y el asistente la atiende por WhatsApp.
+  – Atención + CRM: cada persona que escribe por WhatsApp entra sola a tu CRM.
+  – Atención + Agendamiento: tu cliente pregunta y reserva en el mismo chat.
+  – Atención + Cotizaciones: tu cliente pregunta y recibe su cotización en el mismo chat.
+  – Cotizaciones + CRM: cada cotización queda junto al contacto en tu CRM.
+• Ayuda: "¿No sabes cuál elegir? Responde 3 preguntas" (tipo de negocio, conversaciones al mes, sistema que usa) → recomienda servicio, nivel y precio.
+• Botón: "Quiero este plan por WhatsApp".
+
+SERVICIOS QUE SE COMBINAN (red de servicios; ahora en /servicios, no en la portada)
+• Etiqueta: "Se combinan"
+• Título: "Funcionan solos y mejor juntos."
+• Texto: "Toca un servicio para ver qué hace y desde cuánto cuesta."
 • Servicios (cada uno con "Cotiza a medida" y enlace a su página):
   01 Atención y ventas 24/7 por WhatsApp · [Servicio estrella] — Responde al instante, a cualquier hora, y le pasa a tu equipo al cliente listo para comprar.
   02 Agendamiento y recordatorios — Tus clientes reservan solos y reciben un recordatorio para que no falten.
@@ -71,7 +83,7 @@ PÁGINA DE INICIO
   08 Apps y sistemas a medida — Herramientas que funcionan en el navegador, hechas para cómo trabaja tu negocio.
   Extra: "¿Tu proceso no está aquí? Lo diseñamos contigo." · Botón: "Cuéntanos por WhatsApp"
 
-5. CASO REAL
+4. CASO REAL
 • Etiqueta: "Caso en marcha"
 • Título: "Un caso real, funcionando hoy."
 • Texto: "Cada implementación se diseña sobre el flujo real del cliente. No usamos plantillas."
@@ -85,7 +97,7 @@ PÁGINA DE INICIO
 • Datos: "24/7 atención" · "<3 s de respuesta" · "7 días de implementación"
 • Conversación de ejemplo: la de INTERPRETA (con "Demo" y la nota médica).
 
-6. CÓMO TRABAJAMOS
+5. CÓMO TRABAJAMOS (incluye "Por qué Noda")
 • Etiqueta: "Cómo trabajamos"
 • Título: "De la primera conversación a tu sistema funcionando: 7 días."
   01 Nos escribes — Por WhatsApp. Entendemos qué tipo de negocio tienes y qué quieres simplificar. · Respuesta hoy
@@ -93,21 +105,20 @@ PÁGINA DE INICIO
   03 Propuesta — Una solución a medida, con precio claro, después de entender el problema. · En 48 h
   04 Funcionando — La construimos, la conectamos a tus herramientas, la probamos contigo y queda andando. · 7 días · Soporte incluido
 
-7. POR QUÉ NODA
-• Etiqueta: "Por qué Noda"
-• Título: "No somos otra agencia. Somos tu equipo de automatización."
+POR QUÉ NODA (dentro de "Cómo trabajamos")
+• Subtítulo: "No somos otra agencia. Somos tu equipo de automatización."
   – Sin enredos técnicos — Tú no tienes que entender nada de tecnología. Nosotros lo construimos, lo conectamos y lo dejamos andando.
   – Rápido, no eterno — Tu primera automatización funcionando en días, no en meses.
   – Personas reales detrás — Si algo pasa, te contestamos nosotros. Sin tickets eternos.
 
-8. PREGUNTAS FRECUENTES
+6. PREGUNTAS FRECUENTES
 • ¿Necesito saber de tecnología? — No. Nosotros nos encargamos de todo; tú solo nos cuentas cómo funciona tu negocio.
-• ¿Cuánto cuesta? — Los servicios principales tienen su precio en la web, con precios de lanzamiento hasta el 31 de diciembre. Los demás dependen de tu proceso: después del diagnóstico gratuito te damos una propuesta con precio claro.
+• ¿Cuánto cuesta? — Desde $290 de implementación y $29 al mes, sin IVA. Cada servicio tiene tres niveles con su precio en la web, y puedes armar tu plan para ver el total. Las apps a medida se cotizan después del diagnóstico gratuito.
 • ¿Funciona con mi número de WhatsApp? — Trabajamos con WhatsApp Business oficial. En el diagnóstico revisamos tu caso.
 • ¿Qué pasa si la IA no sabe responder algo? — Pasa la conversación a una persona de tu equipo.
 • ¿Cuánto tarda la implementación? — La primera automatización suele quedar lista en unos 7 días.
 
-9. CIERRE
+7. CIERRE
 • Palabra destacada: "HABLEMOS"
 • Título: "Te mostramos un sistema funcionando en vivo y vemos qué automatizar primero."
 • Texto: "Diagnóstico de 30 minutos, gratis y sin compromiso. En 48 horas te damos una propuesta a medida."
@@ -171,17 +182,17 @@ Orden: título · subtítulo · el problema · cómo funciona (3 pasos) · qué 
 • Subtítulo: Tus clientes reservan solos por WhatsApp y reciben un recordatorio para que no falten.
 • El problema: Agendar por llamadas y mensajes quita tiempo, y las citas olvidadas son horas perdidas.
 • Cómo funciona: 1) El cliente pide una cita. 2) Ve los horarios libres y elige. 3) Recibe la confirmación y un recordatorio antes de la cita.
-• Incluye: agenda conectada a tu calendario · confirmación automática · recordatorios · cambios y cancelaciones.
+• Incluye: confirmación automática · recordatorios · cambios y cancelaciones · agenda conectada a tu calendario (desde el nivel Estándar).
 • Ideal para: clínicas, odontólogos, veterinarias, peluquerías y talleres.
 • Dato: los recordatorios reducen las inasistencias alrededor de un 25 %. (BMJ Open, metaanálisis 2016)
 • Conversación: AGENDA.
 • Preguntas:
-  – ¿Funciona con mi calendario actual? — En el diagnóstico revisamos cuál usas y cómo conectarlo.
+  – ¿Funciona con mi calendario actual? — Sí, desde el nivel Estándar. En el diagnóstico revisamos cuál usas y cómo conectarlo.
   – ¿El cliente puede cambiar su cita? — Sí, desde el mismo chat.
 • Cómo funciona (v3, 4 pasos):
   1) Tu cliente pide una cita por WhatsApp. — Escribe a cualquier hora, como lo haría con tu recepción.
   2) Ve solo tus horarios libres. — El asistente le muestra las horas que de verdad tienes disponibles.
-  3) Elige y queda agendado. — La cita aparece en tu calendario al instante, sin cruces.
+  3) Elige y queda agendado. — La cita queda registrada al instante, sin cruces. Desde el nivel Estándar aparece también en tu calendario.
   4) Le llega su recordatorio. — Antes de la cita recibe un mensaje para confirmar, cambiar o cancelar.
 • Antes / Con Noda (v3):
   – Agendas por chat, de ida y vuelta, hasta encontrar una hora. / El cliente elige solo entre tus horas libres.
@@ -281,7 +292,7 @@ Orden: título · subtítulo · el problema · cómo funciona (3 pasos) · qué 
 • Subtítulo: Una web que no solo se ve bien: responde, capta clientes y se conecta con tu WhatsApp.
 • El problema: Muchas webs son folletos que nadie mira y no generan contactos.
 • Cómo funciona: 1) Diseñamos tu web. 2) La conectamos con WhatsApp y tus formularios. 3) Si quieres, sumamos un asistente con IA.
-• Incluye: diseño a medida · rápida en celular · formularios conectados · asistente con IA opcional.
+• Incluye: diseño a medida · rápida en celular · asistente con IA opcional · formularios conectados (desde el nivel Estándar).
 • Ideal para: negocios que quieren captar clientes desde internet.
 • Dato: 12,6 M de personas usan WhatsApp cada semana en Ecuador. (Sensor Tower, 2025)
 • Preguntas:
@@ -335,36 +346,32 @@ IMAGEN PARA COMPARTIR (WhatsApp, LinkedIn):
 ══════════════════════════════════════════════
 PRECIOS
 ══════════════════════════════════════════════
-(Valores en USD. Se editan en un solo lugar: lib/precios.ts.)
+(Valores en USD, sin IVA. Se editan en un solo lugar: lib/precios.ts.)
+
+Cada servicio tiene 3 niveles: implementación (pago único) + mensualidad.
+
+| Servicio | Básico | Estándar (Recomendado) | Avanzado |
+|---|---|---|---|
+| Atención 24/7 | $390 + $59/mes | $690 + $119/mes | $1.290 + $219/mes |
+| Agendamiento | $350 + $49/mes | $590 + $89/mes | $990 + $169/mes |
+| Cotizaciones | $390 + $59/mes | $690 + $109/mes | $1.290 + $209/mes |
+| Interpretación con IA | $450 + $79/mes | $850 + $149/mes | $1.490 + $249/mes |
+| CRM | $350 + $49/mes | $590 + $79/mes | $990 + $149/mes |
+| Reportes | $290 + $29/mes | $490 + $49/mes | $890 + $109/mes |
+| Webs con IA | $450 + $29/mes | $890 + $49/mes | $1.590 + $109/mes |
+| Combo web + Atención 24/7 | $790 + $79/mes | $1.390 + $149/mes | $2.690 + $279/mes |
+| Apps a medida | a cotizar | a cotizar | a cotizar |
+
+NIVELES
+• Básico: Un flujo simple, sin conexión a otros sistemas. Hasta 1.000 conversaciones al mes.
+• Estándar: Varios flujos y asesores, conectado a tu agenda u hojas de cálculo. Hasta 3.000 conversaciones al mes.
+• Avanzado: Conectado al sistema que ya usas, para alto volumen o varias sedes. Más de 3.000 conversaciones al mes.
 
 CÓMO SE MUESTRAN
-• Etiqueta: "Precio de lanzamiento".
-• Precio normal tachado en gris y precio de oferta en crema (Poppins 600).
-• Formato: "Desde ~~$350~~ $250 + ~~$89~~ $70/mes los primeros 3 meses". Todos llevan "+ IVA".
-• La mensualidad de oferta ($70 y $130) aplica solo los primeros 3 meses; desde el mes 4 rige la normal ($89 y $149).
-• Cotizador (resumen): "Primeros 3 meses: $70/mes · Desde el mes 4: $89/mes". El mensaje de WhatsApp también lo indica.
-• Debajo: "Precio referencial. Lo confirmamos en el diagnóstico gratuito." y "Implementación en un pago único."
-• Vigencia: "Válido para contratos hasta el 31 de diciembre de 2026."
-• Fin de la oferta: 31 de diciembre de 2026, 23:59 (hora de Ecuador). Después, el sitio muestra solo el precio normal y oculta todo lo de la oferta.
-• Barra superior (todas las páginas, hasta el fin de la oferta; se puede cerrar): "Precios de lanzamiento · hasta 100 USD menos en tu implementación y 3 meses de mensualidad rebajada · hasta el 31 de diciembre" · enlace a /servicios.
-
-ATENCIÓN Y VENTAS 24/7 POR WHATSAPP
-• Implementación base: normal $350 · oferta $250. Incluye respuestas con tu información, atención 24/7, paso a una persona e historial.
-• Módulos (sin descuento): catálogo o lista de precios +$50 · envío automático de documentos +$200 · interpretación con IA +$300 · registro y etiquetas de clientes +$150 · conectar con tu sistema: se cotiza aparte.
-• Mensualidad: hasta 1.000 conversaciones al mes, normal $89 · oferta $70 los primeros 3 meses · hasta 3.000, normal $149 · oferta $130 los primeros 3 meses · más de 3.000: a cotizar.
-
-AGENDAMIENTO Y RECORDATORIOS
-• Implementación: normal $300 · oferta $200 · Mensualidad: normal $89 · oferta $70 los primeros 3 meses.
-
-COTIZACIONES AL INSTANTE
-• Implementación: normal $350 · oferta $250 · Mensualidad: normal $89 · oferta $70 los primeros 3 meses.
-
-WEBS CON IA INTEGRADA
-• Implementación: normal $250 · oferta $200 · hosting desde $15/mes.
-• 50 % menos ($100) si se contrata con Atención 24/7, Agendamiento o Cotizaciones.
-
-INTERPRETACIÓN, CRM, REPORTES Y APPS
-• "Cotiza a medida".
+• "Desde" (portada y tarjetas): siempre el precio del nivel Básico.
+• El precio de combo se aplica solo cuando el plan tiene la web y Atención 24/7 del mismo nivel.
+• Nota junto a los precios: "Precios referenciales en USD, sin IVA. El precio final te lo confirmamos por escrito. El consumo de WhatsApp se paga aparte, directamente a Meta."
+• El mensaje de WhatsApp lleva los servicios, su nivel y el total.
 
 PREGUNTA "¿CUÁNTO CUESTA?" (portada)
-• Los servicios principales tienen su precio en la web, con precios de lanzamiento hasta el 31 de diciembre. Los demás dependen de tu proceso: después del diagnóstico gratuito te damos una propuesta con precio claro.
+• Desde $290 de implementación y $29 al mes, sin IVA. Cada servicio tiene tres niveles con su precio en la web, y puedes armar tu plan para ver el total. Las apps a medida se cotizan después del diagnóstico gratuito.

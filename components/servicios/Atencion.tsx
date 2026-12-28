@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Icono } from "@/lib/servicios";
 import ChatMini from "./ChatMini";
-import Vista from "./Vistas";
+import VistaActiva from "./VistaActiva";
 
 // =====================================================================
 // PILOTO de la página "Atención y ventas 24/7 por WhatsApp"
@@ -44,28 +44,10 @@ export function ChatCabecera() {
 // Atención usa el chat de WhatsApp (ChatCabecera). Los demás servicios usan
 // su vista previa (components/servicios/Vistas.tsx) ampliada, que se anima sola
 // cuando entra en pantalla y se repite. Decorativa (aria-hidden).
-// La animación de las Vistas corre con la clase .is-activa en el .p3-bv; aquí
-// la activamos/desactivamos según esté en pantalla. Con "reducir movimiento"
-// queda activa (estado final quieto, como en las tarjetas).
 // ---------------------------------------------------------------------
 export function DemoCabecera({ icono }: { icono: Icono }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const host = ref.current;
-    const bv = host?.querySelector(".p3-bv");
-    if (!bv) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { bv.classList.add("is-activa"); return; }
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => bv.classList.toggle("is-activa", e.isIntersecting)),
-      { rootMargin: "60px" }
-    );
-    io.observe(bv);
-    return () => io.disconnect();
-  }, []);
-
   if (icono === "chat") return <ChatCabecera />;
-  return <div className="pa-demo-cab" ref={ref}><Vista icono={icono} /></div>;
+  return <VistaActiva icono={icono} clase="pa-demo-cab" />;
 }
 
 // ---------------------------------------------------------------------
@@ -362,7 +344,7 @@ export const ICONOS_INCLUYE_ATENCION = [
 // Ícono por defecto para "Qué incluye" (servicios que no traen íconos propios): un check.
 const ICONO_CHECK = <g key="check" {...trazo}><path d="M20 6 9 17l-5-5" /></g>;
 
-export function QueIncluye({ items, iconos }: { items: string[]; iconos?: React.ReactNode[] }) {
+export function QueIncluye({ items, iconos, desdeEstandar = [] }: { items: string[]; iconos?: React.ReactNode[]; desdeEstandar?: string[] }) {
   const reduce = usaReducirMovimiento();
   const ref = useRef<HTMLUListElement>(null);
   const [visible, setVisible] = useState(false);
@@ -386,7 +368,7 @@ export function QueIncluye({ items, iconos }: { items: string[]; iconos?: React.
           <span className="pa-incluye-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24">{iconos ? iconos[k % iconos.length] : ICONO_CHECK}</svg>
           </span>
-          <span className="pa-incluye-tx">{t}</span>
+          <span className="pa-incluye-tx">{t}{desdeEstandar.includes(t) && <span className="p3-incluye-nivel">Desde el nivel Estándar</span>}</span>
         </li>
       ))}
     </ul>

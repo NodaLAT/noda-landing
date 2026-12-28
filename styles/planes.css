@@ -1,0 +1,165 @@
+/* =====================================================================
+   PLANES: plan en vivo de la portada (.pv-*), selector de nivel (.p3-niv),
+   niveles de cada servicio (.p3-precio-nivel*) y barra fija de celular (.p3-fija).
+   ===================================================================== */
+.p3-recomendado{ display:inline-block; margin:0 8px 0 0; padding:3px 9px; border-radius:999px; background:var(--acento); color:#04110f;
+  font-family:var(--body); font-weight:600; font-size:12px; line-height:1.3; letter-spacing:0; vertical-align:middle; }
+.p3-enlace-boton{ border:0; background:none; padding:4px 0; font:inherit; color:var(--acento-claro); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.p3-enlace-boton:focus-visible{ outline:2px solid var(--acento); outline-offset:2px; }
+
+/* ---------- selector de nivel ---------- */
+.p3-niv{ position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:4px; min-width:0;
+  border:1px solid var(--borde); border-radius:999px; background:#0a0f10; }
+.p3-niv-marca{ position:absolute; top:4px; bottom:4px; left:4px; width:calc((100% - 8px) / 3); border-radius:999px; background:var(--acento);
+  transform:translateX(calc(var(--n) * 100%)); transition:transform .4s cubic-bezier(.16,1,.3,1); }
+.p3-niv-op{ position:relative; display:grid; cursor:pointer; }
+.p3-niv-op input{ position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none; }
+.p3-niv-op > span{ display:grid; place-items:center; min-height:46px; border-radius:999px; font-weight:600; font-size:15px; color:var(--texto-2); transition:color .25s; }
+.p3-niv-op input:checked + span{ color:#04110f; }
+.p3-niv-op input:focus-visible + span{ outline:2px solid var(--texto); outline-offset:1px; }
+.p3-niv--chico > .p3-niv-op > span{ min-height:40px; font-size:14px; }
+
+/* ---------- plan en vivo ---------- */
+.pv-sec .p3-h2{ max-width:none; }
+.pv{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); grid-template-areas:"elige pantalla";
+  gap:20px clamp(24px,3vw,40px); align-items:start; margin-top:clamp(28px,4vw,44px); }
+.pv-elige{ grid-area:elige; display:flex; flex-direction:column; gap:18px; min-width:0; }
+.pv-pantalla{ grid-area:pantalla; min-width:0; scroll-margin-top:90px; }
+.pv-nivel-txt{ margin:10px 6px 0; font-size:14.5px; line-height:1.55; color:var(--texto-2); }
+.pv-nivel-txt a{ color:var(--acento-claro); }
+.pv-grupo{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.pv-grupo-t{ margin:0 0 10px; font-family:var(--body); font-weight:600; font-size:15px; color:var(--texto-2); }
+.pv-serv{ display:flex; align-items:center; gap:12px; min-width:0; min-height:62px; padding:10px 12px; border:1px solid var(--borde); border-radius:16px;
+  background:var(--superficie); color:var(--texto); font-family:var(--body); text-align:left; cursor:pointer; transition:border-color .25s, background .25s; }
+.pv-serv:hover{ border-color:var(--texto-3); }
+.pv-serv:focus-visible, .pv-tab:focus-visible{ outline:2px solid var(--acento); outline-offset:2px; }
+.pv-serv[aria-pressed="true"]{ border-color:var(--acento); background:color-mix(in srgb, var(--acento) 13%, #0f1112); }
+.pv-serv-ico{ flex:0 0 auto; display:grid; place-items:center; color:var(--acento-claro); }
+.pv-serv-txt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; line-height:1.3; }
+.pv-serv-txt b{ font-weight:600; font-size:14.5px; }
+.pv-serv-precio{ font-size:13px; color:var(--texto-3); font-variant-numeric:tabular-nums; }
+.pv-serv-mas{ flex:0 0 auto; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; border:1px solid var(--acento);
+  color:var(--acento-claro); font-weight:600; font-size:16px; line-height:1; }
+.pv-serv[aria-pressed="true"] .pv-serv-mas{ background:var(--acento); color:#04110f; font-size:14px; }
+.pv-serv--grande{ min-height:92px; padding:16px; border-color:color-mix(in srgb, var(--destacado) 38%, var(--borde)); }
+.pv-serv--grande .pv-serv-txt b{ font-size:17px; }
+.pv-serv--grande .pv-serv-precio{ font-weight:600; font-size:15px; color:var(--destacado); }
+
+/* la pantalla: la vista previa de cada servicio (.p3-bv) a mayor tamaño */
+.pv-tabs{ position:relative; display:flex; gap:6px; overflow-x:auto; padding:2px; margin-bottom:10px; scrollbar-width:none; }
+.pv-tabs::-webkit-scrollbar{ display:none; }
+.pv-tab{ flex:0 0 auto; min-height:36px; padding:6px 14px; border-radius:999px; border:1px solid var(--borde); background:rgba(255,255,255,.04);
+  color:var(--texto-2); font-family:var(--body); font-weight:600; font-size:13px; cursor:pointer; }
+.pv-tab[aria-pressed="true"]{ background:var(--destacado); border-color:var(--destacado); color:#000; }
+.pv-vista{ animation:pv-entra .45s cubic-bezier(.16,1,.3,1) both; }
+@keyframes pv-entra{ from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:none } }
+.pv-vista .p3-bv{ height:320px; padding:14px; border-radius:20px; border-color:color-mix(in srgb, var(--acento) 35%, var(--borde)); background:#0d1112; }
+.pv-vista .p3-bv--chat{ padding:0; }
+.pv-vista .bv-lab, .pv-vista .bv-pro{ justify-content:center; }
+@container (min-width:400px){ .pv-vista .p3-bv > :not(.bv-wa){ font-size:13px; } }
+.pv-pie{ margin:12px 4px 0; font-size:14.5px; line-height:1.5; color:var(--texto-2); }
+.pv-pie b{ font-weight:600; color:var(--texto); }
+
+.pv-total{ position:sticky; bottom:16px; z-index:5; display:flex; align-items:center; gap:16px 32px; margin-top:24px; padding:16px 22px; border-radius:20px;
+  background:#101516; border:1px solid color-mix(in srgb, var(--destacado) 35%, var(--borde)); box-shadow:0 18px 40px -20px #000; }
+.pv-total-t{ flex:1; min-width:0; }
+.pv-total-t .p3-caja-t{ margin:0; }
+.pv-total-t p{ margin:4px 0 0; font-size:14px; line-height:1.45; color:var(--acento-claro); }
+.pv-montos{ display:flex; gap:28px; margin:0; }
+.pv-montos dt{ font-size:13px; color:var(--texto-2); }
+.pv-montos dd{ margin:0; font-family:var(--display); font-weight:600; font-size:28px; line-height:1.2; letter-spacing:-.02em; color:var(--destacado); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pv-boton{ flex:0 0 auto; }
+/* al llegar con el teclado, que las barras fijas no tapen el botón */
+.pv-serv, .pv .p3-niv-op{ scroll-margin:100px 0 130px; }
+.p3-cot-totales dt small{ font-size:12.5px; color:var(--texto-3); }
+
+/* ¿No sabes cuál elegir? */
+.pv-ayuda{ margin-top:18px; border:1px solid var(--borde); border-radius:16px; background:var(--superficie); }
+.pv-ayuda summary{ min-height:52px; padding:14px 16px; font-weight:600; font-size:15px; color:var(--acento-claro); cursor:pointer; }
+.pv-ayuda summary:focus-visible{ outline:2px solid var(--acento); outline-offset:2px; border-radius:16px; }
+.pv-ayuda-cuerpo{ display:flex; flex-direction:column; gap:18px; padding:4px 16px 18px; }
+.pv-ayuda-preg{ margin:0; padding:0; border:0; min-width:0; }
+.pv-ayuda-preg legend{ padding:0; margin-bottom:10px; font-weight:600; font-size:14.5px; color:var(--texto); }
+.pv-ayuda-res{ padding-top:14px; border-top:1px solid var(--borde); font-size:14.5px; line-height:1.55; color:var(--texto-2); }
+.pv-ayuda-res p{ margin:0; }
+.pv-ayuda-res b{ font-weight:600; color:var(--texto); }
+.pv-ayuda-res .pv-ayuda-precio{ margin:6px 0 12px; font-size:18px; }
+
+/* ---------- precio "desde" del hero ---------- */
+.p3-hero-precio{ display:flex; flex-wrap:wrap; gap:4px 28px; margin:0 0 20px; padding:0; list-style:none; font-size:16px; color:var(--texto-2); }
+.p3-hero-precio b{ font-weight:600; font-size:20px; color:var(--destacado); white-space:nowrap; }
+.p3-hero-precio small{ font-size:13px; color:var(--texto-3); align-self:center; }
+
+/* ---------- página de servicio: los 3 niveles ---------- */
+.p3-precio-niveles{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.p3-precio-nivel{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:24px 22px; border-radius:18px; border:1px solid var(--borde); background:var(--superficie); }
+.p3-precio-nivel.is-recomendado{ border-color:var(--acento); }
+.p3-precio-nivel-t{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 4px; font-family:var(--display); font-weight:600; font-size:20px; color:var(--texto); }
+.p3-precio-nivel-m{ margin:0; font-size:14px; color:var(--texto-2); }
+.p3-precio-nivel-m b{ font-family:var(--display); font-weight:600; font-size:28px; letter-spacing:-.02em; color:var(--destacado); }
+.p3-precio-nivel .p3-precio-incluye{ flex:1; margin:4px 0 10px; font-size:14.5px; }
+.p3-incluye-nivel{ display:block; margin-top:2px; font-weight:400; font-size:13px; color:var(--acento-claro); }
+
+/* plan: nivel junto al nombre (panel lateral y desglose) */
+.p3-panel-item{ grid-template-columns:minmax(0,1fr) auto; }
+.p3-panel-item-n small{ display:block; margin-top:2px; font-weight:400; font-size:13px; color:var(--texto-3); }
+.p3-plan-serv-precio small{ font-size:13px; color:var(--texto-3); }
+.p3-cot-op-txt .p3-recomendado{ margin:0 0 0 8px; }
+
+/* por qué Noda, dentro de "Cómo trabajamos" */
+.p3-porque-h{ margin:clamp(48px,6vw,72px) 0 0; max-width:26ch; font-family:var(--display); font-weight:600; font-size:clamp(24px,3vw,32px); line-height:1.15; letter-spacing:-.02em; color:var(--texto); }
+.p3-porque-h + .p3-porque{ margin-top:24px; }
+.p3-cifras--dos{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+/* ---------- barra fija de celular ---------- */
+.p3-fija{ display:none; }
+
+@media(max-width:980px){
+  .pv{ display:flex; flex-direction:column; align-items:stretch; gap:18px; }
+  .pv-vista .p3-bv{ height:300px; }
+  .pv-total{ position:static; flex-direction:column; align-items:stretch; }
+  .pv-montos{ justify-content:space-between; }
+  .p3-precio-niveles{ grid-template-columns:1fr; }
+  .p3-fija{ position:fixed; left:0; right:0; bottom:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:#0f1a1b; border-top:1px solid #23403f; }
+  .p3-fija-txt{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; min-height:44px; padding:0; border:0; background:none;
+    color:var(--texto); font-family:var(--body); text-align:left; text-decoration:none; cursor:pointer; line-height:1.3; }
+  .p3-fija-txt small{ font-size:12.5px; color:var(--texto-2); }
+  .p3-fija-txt b{ font-weight:600; font-size:17px; color:var(--destacado); white-space:nowrap; }
+  .p3-fija-txt:focus-visible{ outline:2px solid var(--acento); outline-offset:2px; }
+  .p3-fija .p3-btn{ flex:0 0 auto; min-height:44px; padding:10px 20px; }
+  .p3:has(.p3-fija) .p3-footer{ padding-bottom:104px; }
+  .p3-aviso-plan{ bottom:88px; }
+}
+@media(max-width:639px){
+  .pv-vista .p3-bv{ height:232px; padding:10px; border-radius:16px; }
+  .pv-vista .p3-bv--chat{ padding:0; }
+  .pv-pie{ margin-top:8px; font-size:13.5px; }
+  .pv-grupo:not(.pv-grupo--grande){ gap:8px; }
+  .pv-grupo--grande{ grid-template-columns:1fr; }
+  .pv-serv--grande{ min-height:74px; padding:12px 14px; }
+  .pv-serv:not(.pv-serv--grande) .pv-serv-ico{ display:none; }
+  .pv-serv:not(.pv-serv--grande){ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px; padding:10px; }
+  .pv-serv:not(.pv-serv--grande) .pv-serv-txt{ display:contents; }
+  .pv-serv:not(.pv-serv--grande) .pv-serv-mas{ grid-area:1 / 2; width:21px; height:21px; font-size:13px; }
+  .pv-serv:not(.pv-serv--grande) .pv-serv-precio{ grid-column:1 / -1; white-space:nowrap; }
+  .pv-montos{ gap:12px; }
+  .pv-montos dd{ font-size:23px; }
+  .pv-serv:not(.pv-serv--grande) .pv-serv-txt b{ font-size:13.5px; }
+  .p3-hero-precio{ flex-direction:column; }
+  .p3-cifras--dos{ grid-template-columns:1fr; }
+}
+/* celular con alto suficiente: la pantalla queda pegada bajo la cabecera mientras se elige */
+@media(max-width:639px) and (min-height:600px){
+  .pv-serv, .pv .p3-niv-op{ scroll-margin:400px 0 90px; }
+  .pv-pantalla{ position:sticky; top:58px; z-index:4; margin:0 -24px; padding:10px 24px 12px; background:#0c0f10; border-bottom:1px solid var(--borde); }
+}
+@media(max-width:639px) and (max-height:699px){
+  .pv-vista .p3-bv{ height:200px; }
+  .pv-pie{ display:none; }
+  .pv-serv, .pv .p3-niv-op{ scroll-margin-top:310px; }
+}
+@media(prefers-reduced-motion:reduce){
+  .p3-niv-marca, .p3-niv-op > span, .pv-serv{ transition:none; }
+  .pv-vista{ animation:none; }
+}
